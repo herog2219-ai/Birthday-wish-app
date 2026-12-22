@@ -7,6 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -21,16 +22,16 @@
     }
     .container {
       width: 100%;
-      max-width: 520px;
+      max-width: 500px;
       background: #ffffff;
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 15px 40px rgba(190, 24, 93, 0.14);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 18px 45px rgba(190, 24, 93, 0.16);
     }
-    h1 { font-size: 1.5rem; margin-bottom: 6px; color: #be185d; }
-    p.sub { font-size: 0.9rem; color: #6b4c5b; margin-bottom: 16px; }
-    .field { margin-bottom: 12px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+    h1 { font-size: 1.5rem; margin-bottom: 6px; color: #be185d; text-align: center; }
+    p.sub { font-size: 0.88rem; color: #6b4c5b; margin-bottom: 18px; text-align: center; }
+    .field { margin-bottom: 13px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: #4a2b38; }
     input, textarea {
       width: 100%;
       padding: 11px 12px;
@@ -39,9 +40,10 @@
       font-family: inherit;
       font-size: 0.95rem;
       outline: none;
+      background: #fff;
     }
     input:focus, textarea:focus { border-color: #db2777; }
-    textarea { min-height: 92px; resize: vertical; }
+    textarea { min-height: 88px; resize: vertical; }
     button {
       width: 100%;
       padding: 12px 16px;
@@ -55,30 +57,73 @@
     }
     button:active { transform: scale(0.98); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-primary { background: #db2777; color: #fff; }
-    .btn-secondary { background: #fce7f3; color: #9d174d; margin-top: 10px; }
+    .btn-primary { background: linear-gradient(135deg, #db2777, #ec4899); color: #fff; }
+    .btn-secondary { background: #fce7f3; color: #9d174d; margin-top: 8px; }
     .btn-dark { background: #1f2937; color: #fff; margin-top: 10px; }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
     .status {
       margin-top: 12px;
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       background: #fdf2f8;
       color: #9d174d;
+      text-align: center;
       word-break: break-word;
     }
     .error { background: #fef2f2; color: #b91c1c; }
+
+    /* Result: Link ऊपर + QR Code नीचे */
+    .result-card {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #fff7fa;
+      border: 1.5px solid #fbcfe8;
+      text-align: center;
+    }
+    .result-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #be185d;
+      margin-bottom: 10px;
+    }
+    .share-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .share-row input { flex: 1; font-size: 0.82rem; }
+    .share-row button { width: auto; padding: 0 16px; margin-top: 0; }
+    .qr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px dashed #f472b6;
+    }
+    #qrcode { margin: 6px auto; display: flex; justify-content: center; }
+    #qrcode img, #qrcode canvas { border-radius: 8px; }
+
+    /* Receiver stages */
     .gift-box {
       text-align: center;
-      padding: 28px 16px;
+      padding: 32px 16px;
       border-radius: 18px;
       background: linear-gradient(135deg, #fdf2f8, #fce7f3);
       cursor: pointer;
       margin: 14px 0;
       border: 2px dashed #f472b6;
+      animation: pulse 1.6s infinite;
     }
-    .gift-emoji { font-size: 4rem; line-height: 1; margin-bottom: 10px; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .gift-emoji { font-size: 4.2rem; line-height: 1; margin-bottom: 10px; }
     .slide-card {
       border-radius: 16px;
       overflow: hidden;
@@ -88,7 +133,7 @@
     }
     .slide-card img {
       width: 100%;
-      max-height: 320px;
+      max-height: 300px;
       object-fit: cover;
       display: block;
     }
@@ -101,45 +146,41 @@
       color: #831843;
     }
     .banner-capture {
-      margin-top: 16px;
-      padding: 18px;
+      margin-top: 14px;
+      padding: 22px 18px;
       border-radius: 18px;
       background: linear-gradient(135deg, #be185d, #ec4899);
       color: #fff;
       text-align: center;
+      box-shadow: 0 10px 25px rgba(190, 24, 93, 0.25);
     }
-    .banner-capture h2 { font-size: 1.35rem; margin-bottom: 6px; }
-    .banner-capture p { font-size: 0.92rem; opacity: 0.96; }
-    .banner-from { margin-top: 10px; font-size: 0.82rem; font-weight: 600; }
-    .share-box {
-      margin-top: 12px;
-      display: flex;
-      gap: 8px;
-    }
-    .share-box input { flex: 1; }
-    .share-box button { width: auto; padding: 0 14px; }
+    .banner-capture h2 { font-size: 1.4rem; margin-bottom: 8px; }
+    .banner-capture p { font-size: 0.94rem; line-height: 1.5; opacity: 0.97; }
+    .banner-dob { margin-top: 10px; font-size: 0.82rem; opacity: 0.88; }
+    .banner-from { margin-top: 8px; font-size: 0.9rem; font-weight: 700; }
+    .note { font-size: 0.76rem; color: #7e5c6b; margin-top: 4px; }
   </style>
 </head>
 <body>
   <div class="container">
-    
+    <!-- SENDER VIEW -->
     <section id="senderView">
       <h1>Birthday Surprise Maker</h1>
-      <p class="sub">डिटेल्स भरें और DOB लॉक के साथ शेयर करने वाला लिंक बनाएं।</p>
+      <p class="sub">डिटेल्स भरें — ऑटोमेटिक DOB पासवर्ड, लिंक और QR कोड तुरंत बनेगा।</p>
 
       <div class="field">
-        <label for="senderName">Receiver का नाम</label>
+        <label for="senderName">जिसका बर्थडे है उसका नाम</label>
         <input id="senderName" type="text" placeholder="जैसे: रिया" required />
       </div>
 
       <div class="field">
-        <label for="senderDob">Unlock DOB (Password)</label>
+        <label for="senderDob">बर्थडे डेट (यही पासवर्ड बनेगा)</label>
         <input id="senderDob" type="date" required />
       </div>
 
       <div class="field">
         <label for="senderMsg">Birthday Message</label>
-        <textarea id="senderMsg" placeholder="दिल से एक प्यारा सा मैसेज लिखें..." required></textarea>
+        <textarea id="senderMsg" placeholder="एक प्यारा सा बर्थडे मैसेज लिखें..." required></textarea>
       </div>
 
       <div class="field">
@@ -148,31 +189,51 @@
       </div>
 
       <div class="field">
-        <label for="senderPhotos">यादें (Photos - वैकल्पिक)</label>
+        <label for="senderPhotos">फोटो जोड़ें (वैकल्पिक, अधिकतम 2 छोटी फोटो)</label>
         <input id="senderPhotos" type="file" accept="image/*" multiple />
+        <div class="note">फोटो ऑटोमेटिक छोटी करके लिंक में सेव होंगी ताकि लिंक आसानी से शेयर हो।</div>
       </div>
 
-      <button id="createBtn" class="btn-primary" type="button" onclick="generateSurpriseLink()">
-        Surprise Link बनाएं
+      <button id="createBtn" class="btn-primary" type="button" onclick="createSurprise()">
+        Submit &amp; Link + QR Code बनाएं
       </button>
 
-      <div id="shareBox" class="share-box hidden">
-        <input id="generatedLink" type="text" readonly />
-        <button type="button" class="btn-secondary" onclick="copyLink()">Copy</button>
-      </div>
-
       <div id="senderStatus" class="status hidden"></div>
+
+      <!-- लिंक ऊपर + QR कोड नीचे -->
+      <div id="resultCard" class="result-card hidden">
+        <div class="result-title">🎉 आपका सरप्राइज़ लिंक तैयार है!</div>
+
+        <div class="share-row">
+          <input id="generatedLink" type="text" readonly />
+          <button type="button" class="btn-primary" onclick="copyLink()">Copy</button>
+        </div>
+
+        <div class="qr-wrap">
+          <div style="font-size:0.84rem; font-weight:600; color:#831843; margin-bottom:4px;">
+            नीचे दिया QR Code स्कैन करें
+          </div>
+          <div id="qrcode"></div>
+          <button type="button" class="btn-secondary" style="margin-top:10px;" onclick="downloadQR()">
+            QR Code डाउनलोड करें
+          </button>
+        </div>
+
+        <button type="button" class="btn-dark" onclick="openPreview()">
+          अपना सरप्राइज़ अभी खोलकर देखें
+        </button>
+      </div>
     </section>
 
-    
+    <!-- RECEIVER VIEW -->
     <section id="receiverView" class="hidden">
-      <h1>Surprise Locked</h1>
-      <p class="sub">सरप्राइज़ खोलने के लिए सही जन्मतिथि (DOB) डालें।</p>
+      <h1>🎁 Birthday Surprise Locked</h1>
+      <p class="sub">खोलने के लिए अपना सही बर्थडे (DOB) पासवर्ड डालें।</p>
 
       <div id="lockBox">
         <div class="field">
-          <label for="unlockDob">जन्मतिथि (DOB)</label>
-          <input id="unlockDob" type="date" />
+          <label for="unlockDob">अपना बर्थडे (DOB) चुनें</label>
+          <input id="unlockDob" type="date" onchange="autoCheckUnlock()" />
         </div>
         <button class="btn-primary" type="button" onclick="unlockSurprise()">Unlock Surprise</button>
         <div id="lockStatus" class="status hidden"></div>
@@ -187,7 +248,7 @@
 
       <div id="surpriseStage" class="hidden">
         <div id="slideshowBox" class="slide-card hidden">
-          <img id="slideImg" src="" alt="Memory photo" />
+          <img id="slideImg" src="" alt="Birthday memory" />
           <div class="slide-meta">
             <span id="slideCounter">1 / 1</span>
             <button type="button" class="btn-secondary" style="width:auto; margin:0; padding:6px 12px;" onclick="nextSlide()">
@@ -199,215 +260,276 @@
         <div id="bannerCapture" class="banner-capture">
           <h2 id="displayName"></h2>
           <p id="displayMsg"></p>
+          <div id="displayDob" class="banner-dob"></div>
           <div id="displayFrom" class="banner-from"></div>
         </div>
 
         <button class="btn-dark" type="button" onclick="downloadBanner()">
-          Banner डाउनलोड करें
+          Birthday Banner डाउनलोड करें
+        </button>
+
+        <button class="btn-secondary" type="button" onclick="goHome()">
+          + नया सरप्राइज़ बनाएं
         </button>
       </div>
     </section>
   </div>
 
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      getDoc,
-      doc,
-      serverTimestamp
-    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-
-    // 1) अपना Firebase Web App config यहाँ डालें
-    const firebaseConfig = {
-      apiKey: 'YOUR_API_KEY',
-      authDomain: 'YOUR_AUTH_DOMAIN',
-      projectId: 'YOUR_PROJECT_ID',
-      storageBucket: 'YOUR_STORAGE_BUCKET',
-      appId: 'YOUR_APP_ID'
-    };
-
-    // 2) Cloudinary unsigned upload डिटेल्स यहाँ डालें
-    const CLOUDINARY_CLOUD_NAME = 'YOUR_CLOUD_NAME';
-    const CLOUDINARY_UPLOAD_PRESET = 'YOUR_UNSIGNED_PRESET';
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    let loadedSurprise = null;
+  <script>
+    let loadedData = null;
     let slideIndex = 0;
+    let generatedUrl = '';
 
-    const params = new URLSearchParams(window.location.search);
-    const docId = params.get('id');
-
-    if (docId) {
-      document.getElementById('senderView').classList.add('hidden');
-      document.getElementById('receiverView').classList.remove('hidden');
-      loadSurpriseMeta(docId);
+    // UTF-8 safe Base64 encode/decode for URL hash
+    function encodePayload(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
 
-    function setStatus(elId, msg, isError = false) {
-      const el = document.getElementById(elId);
+    function decodePayload(str) {
+      let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function setStatus(id, msg, isError = false) {
+      const el = document.getElementById(id);
       el.textContent = msg;
       el.classList.remove('hidden');
       el.classList.toggle('error', isError);
     }
 
-    async function uploadPhotosToCloudinary(files) {
-      if (!files || files.length === 0) return [];
-      if (
-        CLOUDINARY_CLOUD_NAME === 'YOUR_CLOUD_NAME' ||
-        CLOUDINARY_UPLOAD_PRESET === 'YOUR_UNSIGNED_PRESET'
-      ) {
-        throw new Error('Cloudinary CLOUD_NAME या UPLOAD_PRESET सेट नहीं है।');
-      }
-
-      const urls = [];
-      for (const file of files) {
-        const formData = new FormData();
-        formData.append('file', file);
-        formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
-
-        const res = await fetch(
-          `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-          { method: 'POST', body: formData }
-        );
-        if (!res.ok) {
-          throw new Error(`फ़ोटो अपलोड फेल हुई (${res.status})`);
-        }
-        const data = await res.json();
-        if (data.secure_url) urls.push(data.secure_url);
-      }
-      return urls;
+    // Compress image so link stays shareable
+    function compressImage(file, maxSize = 420, quality = 0.55) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('फ़ोटो पढ़ने में दिक्कत आई।'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('फ़ोटो लोड नहीं हुई।'));
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > maxSize) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            } else if (h >= w && h > maxSize) {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
-    window.generateSurpriseLink = async function () {
+    async function createSurprise() {
       const name = document.getElementById('senderName').value.trim();
       const dob = document.getElementById('senderDob').value.trim();
       const msg = document.getElementById('senderMsg').value.trim();
       const from = document.getElementById('senderFrom').value.trim();
-      const files = document.getElementById('senderPhotos').files;
+      const files = Array.from(document.getElementById('senderPhotos').files || []).slice(0, 2);
       const btn = document.getElementById('createBtn');
 
       if (!name || !dob || !msg || !from) {
-        setStatus('senderStatus', 'कृपया नाम, DOB, मैसेज और अपना नाम भरें।', true);
+        setStatus('senderStatus', 'कृपया नाम, बर्थडे डेट, मैसेज और अपना नाम जरूर भरें।', true);
         return;
       }
 
       btn.disabled = true;
       try {
-        setStatus('senderStatus', 'फ़ोटो अपलोड हो रही हैं...');
-        const photoUrls = await uploadPhotosToCloudinary(files);
+        const photos = [];
+        for (const f of files) {
+          setStatus('senderStatus', 'फ़ोटो तैयार हो रही है...');
+          const compressed = await compressImage(f);
+          photos.push(compressed);
+        }
 
-        setStatus('senderStatus', 'Firestore में सेव हो रहा है...');
-        const docRef = await addDoc(collection(db, 'surprises'), {
-          name,
-          dob,
-          msg,
-          from,
-          photoUrls,
-          createdAt: serverTimestamp()
-        });
+        const payload = { n: name, d: dob, m: msg, f: from, p: photos };
+        const encoded = encodePayload(payload);
+        const baseUrl = window.location.href.split('#')[0];
+        generatedUrl = `${baseUrl}#${encoded}`;
 
-        const baseUrl = `${window.location.origin}${window.location.pathname}`;
-        const shareUrl = `${baseUrl}?id=${encodeURIComponent(docRef.id)}`;
-        document.getElementById('generatedLink').value = shareUrl;
-        document.getElementById('shareBox').classList.remove('hidden');
-        setStatus('senderStatus', 'लिंक तैयार है! इसे कॉपी करके शेयर करें।');
+        // Save latest backup in localStorage
+        localStorage.setItem('lastBirthdaySurprise', JSON.stringify(payload));
+
+        document.getElementById('generatedLink').value = generatedUrl;
+        document.getElementById('resultCard').classList.remove('hidden');
+        setStatus('senderStatus', 'बन गया! ऊपर से लिंक कॉपी करें या नीचे से QR Code शेयर करें।');
+
+        // Generate QR Code
+        const qrContainer = document.getElementById('qrcode');
+        qrContainer.innerHTML = '';
+        if (generatedUrl.length > 2600) {
+          qrContainer.innerHTML = '<div style="font-size:0.8rem;color:#b91c1c;">फ़ोटो की वजह से लिंक बड़ा है — ऊपर से लिंक कॉपी करके शेयर करें (बिना फ़ोटो के छोटा QR बनेगा)।</div>';
+        } else {
+          new QRCode(qrContainer, {
+            text: generatedUrl,
+            width: 190,
+            height: 190,
+            colorDark: '#2d1b24',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.L
+          });
+        }
+
+        document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
       } catch (err) {
-        setStatus('senderStatus', `एरर: ${err.message}`, true);
+        setStatus('senderStatus', 'एरर: ' + err.message, true);
       } finally {
         btn.disabled = false;
       }
-    };
+    }
 
-    window.copyLink = async function () {
+    async function copyLink() {
       const input = document.getElementById('generatedLink');
       try {
         await navigator.clipboard.writeText(input.value);
-        setStatus('senderStatus', 'लिंक कॉपी हो गया।');
+        setStatus('senderStatus', 'लिंक कॉपी हो गया! अब कहीं भी पेस्ट करके भेजें।');
       } catch {
         input.select();
         document.execCommand('copy');
-        setStatus('senderStatus', 'लिंक कॉपी हो गया।');
-      }
-    };
-
-    async function loadSurpriseMeta(id) {
-      try {
-        const snap = await getDoc(doc(db, 'surprises', id));
-        if (!snap.exists()) {
-          setStatus('lockStatus', 'यह सरप्राइज़ लिंक नहीं मिला या हटा दिया गया है।', true);
-          return;
-        }
-        // डेटा मेमोरी में रखते हैं, लेकिन DOB मैच होने तक DOM में रेंडर नहीं करते
-        loadedSurprise = snap.data();
-      } catch (err) {
-        setStatus('lockStatus', `लोड करने में एरर: ${err.message}`, true);
+        setStatus('senderStatus', 'लिंक कॉपी हो गया!');
       }
     }
 
-    window.unlockSurprise = function () {
-      const enteredDob = document.getElementById('unlockDob').value.trim();
-      if (!loadedSurprise) {
-        setStatus('lockStatus', 'डेटा अभी लोड नहीं हुआ है या ID गलत है।', true);
-        return;
+    function downloadQR() {
+      const canvas = document.querySelector('#qrcode canvas');
+      const img = document.querySelector('#qrcode img');
+      const a = document.createElement('a');
+      a.download = 'birthday-surprise-qr.png';
+      if (canvas) {
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      } else if (img && img.src) {
+        a.href = img.src;
+        a.click();
+      } else {
+        setStatus('senderStatus', 'इस लिंक में QR उपलब्ध नहीं है (बिना फ़ोटो के QR बनेगा)।', true);
       }
-      if (!enteredDob || enteredDob !== loadedSurprise.dob) {
-        setStatus('lockStatus', 'DOB मैच नहीं हुई। सही जन्मतिथि डालें।', true);
-        return;
-      }
+    }
 
+    function openPreview() {
+      if (generatedUrl) {
+        window.location.href = generatedUrl;
+        initFromHash();
+      }
+    }
+
+    function initFromHash() {
+      const hash = window.location.hash.slice(1);
+      if (!hash) {
+        document.getElementById('senderView').classList.remove('hidden');
+        document.getElementById('receiverView').classList.add('hidden');
+        return;
+      }
+      try {
+        loadedData = decodePayload(hash);
+        document.getElementById('senderView').classList.add('hidden');
+        document.getElementById('receiverView').classList.remove('hidden');
+        document.getElementById('lockBox').classList.remove('hidden');
+        document.getElementById('giftStage').classList.add('hidden');
+        document.getElementById('surpriseStage').classList.add('hidden');
+      } catch {
+        document.getElementById('senderView').classList.remove('hidden');
+        document.getElementById('receiverView').classList.add('hidden');
+        setStatus('senderStatus', 'लिंक अधूरा या गलत है। कृपया नया सरप्राइज़ बनाएं।', true);
+      }
+    }
+
+    function autoCheckUnlock() {
+      const val = document.getElementById('unlockDob').value.trim();
+      if (loadedData && val && val === loadedData.d) {
+        unlockSurprise();
+      }
+    }
+
+    function unlockSurprise() {
+      const entered = document.getElementById('unlockDob').value.trim();
+      if (!loadedData) return;
+      if (!entered) {
+        setStatus('lockStatus', 'कृपया पहले अपना बर्थडे डेट चुनें।', true);
+        return;
+      }
+      if (entered !== loadedData.d) {
+        setStatus('lockStatus', 'गलत बर्थडे डेट! सही जन्मतिथि डालकर फिर कोशिश करें।', true);
+        return;
+      }
       document.getElementById('lockBox').classList.add('hidden');
       document.getElementById('giftStage').classList.remove('hidden');
-    };
+    }
 
-    window.openGiftBox = function () {
+    function openGiftBox() {
       document.getElementById('giftStage').classList.add('hidden');
       document.getElementById('surpriseStage').classList.remove('hidden');
 
       if (typeof confetti === 'function') {
-        confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+        confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
       }
 
-      document.getElementById('displayName').textContent = `Happy Birthday, ${loadedSurprise.name}!`;
-      document.getElementById('displayMsg').textContent = loadedSurprise.msg;
-      document.getElementById('displayFrom').textContent = `— ${loadedSurprise.from}`;
+      document.getElementById('displayName').textContent = `Happy Birthday, ${loadedData.n}!`;
+      document.getElementById('displayMsg').textContent = loadedData.m;
+      document.getElementById('displayDob').textContent = `DOB: ${loadedData.d}`;
+      document.getElementById('displayFrom').textContent = `— ${loadedData.f}`;
 
-      const photos = Array.isArray(loadedSurprise.photoUrls) ? loadedSurprise.photoUrls : [];
+      const photos = Array.isArray(loadedData.p) ? loadedData.p : [];
       if (photos.length > 0) {
         slideIndex = 0;
         document.getElementById('slideshowBox').classList.remove('hidden');
         renderSlide(photos);
+      } else {
+        document.getElementById('slideshowBox').classList.add('hidden');
       }
-    };
+    }
 
     function renderSlide(photos) {
       document.getElementById('slideImg').src = photos[slideIndex];
       document.getElementById('slideCounter').textContent = `${slideIndex + 1} / ${photos.length}`;
     }
 
-    window.nextSlide = function () {
-      const photos = loadedSurprise?.photoUrls || [];
-      if (photos.length === 0) return;
+    function nextSlide() {
+      const photos = loadedData?.p || [];
+      if (!photos.length) return;
       slideIndex = (slideIndex + 1) % photos.length;
       renderSlide(photos);
-    };
+    }
 
-    window.downloadBanner = async function () {
+    async function downloadBanner() {
       const banner = document.getElementById('bannerCapture');
       try {
-        const canvas = await html2canvas(banner, { scale: 2, useCORS: true });
+        const canvas = await html2canvas(banner, { scale: 2 });
         const link = document.createElement('a');
-        link.download = `${(loadedSurprise?.name || 'birthday')}-banner.png`;
+        link.download = `${(loadedData?.n || 'birthday')}-banner.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
       } catch (err) {
-        alert(`Banner डाउनलोड में एरर: ${err.message}`);
+        alert('Banner डाउनलोड में एरर: ' + err.message);
       }
-    };
+    }
+
+    function goHome() {
+      window.location.hash = '';
+      initFromHash();
+    }
+
+    window.addEventListener('hashchange', initFromHash);
+    initFromHash();
   </script>
 </body>
 </html>
