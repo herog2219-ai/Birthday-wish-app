@@ -2,326 +2,356 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Royal Birthday Surprise — Luxury Wish Maker</title>
-
-  <!-- Premium Fonts: Playfair Display (Luxury), Plus Jakarta Sans (iOS Clean), Noto Sans Devanagari (Hindi) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Royal Birthday Surprise</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Rock-Solid Lightweight QR Generator -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #070410;
-      --bg-mid: #130926;
-      --glass-bg: rgba(255, 255, 255, 0.065);
-      --glass-bg-strong: rgba(255, 255, 255, 0.11);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --glass-highlight: rgba(255, 255, 255, 0.28);
-      --gold-1: #fce38a;
-      --gold-2: #e5b84b;
-      --gold-3: #b8841f;
-      --text-main: #ffffff;
-      --text-soft: rgba(255, 255, 255, 0.72);
-      --text-muted: rgba(255, 255, 255, 0.48);
-      --danger: #ff6b81;
-      --success: #4cd964;
-      --radius-xl: 28px;
-      --radius-lg: 18px;
-      --radius-md: 14px;
+      --bg-deep: #090614;
+      --bg-mid: #160c2d;
+      --gold-1: #fff1b8;
+      --gold-2: #f5c85b;
+      --gold-3: #d4962a;
+      --rose: #ff5c8a;
+      --wa: #1fb85a;
+      --wa-dark: #159445;
+      --glass: rgba(24, 15, 48, 0.72);
+      --glass-border: rgba(245, 200, 91, 0.28);
+      --text: #fbf6e9;
+      --muted: #b9adc9;
+      --danger: #ff6b7a;
+      --radius: 24px;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
-      min-height: 100%;
-      background: var(--bg-deep);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      width: 100%;
       overflow-x: hidden;
-      line-height: 1.5;
+      background: var(--bg-deep);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient Liquid Background Orbs */
-    .ambient-bg {
+    /* Animated Aurora Velvet Background */
+    .aurora {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      background: radial-gradient(circle at 20% 10%, #241047 0%, #0d061c 48%, #06030d 100%);
       pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, #2b134e 0%, #100820 50%, #07040f 100%);
     }
 
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.48;
-      animation: floatOrb 16s ease-in-out infinite alternate;
+      filter: blur(70px);
+      opacity: 0.42;
+      animation: drift 16s ease-in-out infinite alternate;
     }
-
     .orb-1 {
-      width: 340px;
-      height: 340px;
-      background: radial-gradient(circle, #7c3aed, transparent 70%);
-      top: -90px;
-      left: -80px;
+      width: 320px; height: 320px;
+      top: -90px; left: -70px;
+      background: radial-gradient(circle, #ff5c8a, transparent 70%);
     }
-
     .orb-2 {
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, #d4a02c, transparent 72%);
-      bottom: -80px;
-      right: -70px;
-      opacity: 0.34;
+      width: 340px; height: 340px;
+      bottom: -100px; right: -80px;
+      background: radial-gradient(circle, #f5c85b, transparent 70%);
       animation-delay: -5s;
     }
-
     .orb-3 {
-      width: 240px;
-      height: 240px;
-      background: radial-gradient(circle, #c026d3, transparent 72%);
-      top: 42%;
-      left: 55%;
-      opacity: 0.22;
+      width: 280px; height: 280px;
+      top: 42%; left: 55%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, #6d28d9, transparent 70%);
       animation-delay: -9s;
     }
 
-    @keyframes floatOrb {
+    @keyframes drift {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(28px, -24px) scale(1.12); }
+      100% { transform: translate(35px, -28px) scale(1.16); }
     }
 
-    /* Confetti Canvas */
-    #confettiCanvas {
+    /* Floating light wave ribbon */
+    .light-wave {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.25;
+      background:
+        repeating-linear-gradient(
+          -25deg,
+          transparent,
+          transparent 90px,
+          rgba(245, 200, 91, 0.08) 92px,
+          transparent 95px
+        );
+      animation: waveShift 18s linear infinite;
+    }
+    @keyframes waveShift {
+      0% { background-position: 0 0; }
+      100% { background-position: 220px 140px; }
+    }
+
+    /* Fireworks & Stardust Canvas */
+    #fxCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 50;
+      z-index: 2;
       pointer-events: none;
     }
 
-    /* Main Container */
-    .app-shell {
+    /* Views */
+    .view {
+      display: none;
       position: relative;
-      z-index: 2;
+      z-index: 3;
+      min-height: 100dvh;
       width: 100%;
-      max-width: 470px;
-      margin: 0 auto;
-      padding: 22px 16px 48px;
-      min-height: 100vh;
-      display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: max(22px, env(safe-area-inset-top)) 16px max(34px, env(safe-area-inset-bottom));
+    }
+
+    .view.active {
+      display: flex;
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .view.center-y {
       justify-content: center;
     }
 
-    /* iOS Liquid Glass Card */
-    .glass-card {
-      position: relative;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.07) 100%);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Luxury Card Shell */
+    .panel {
+      width: 100%;
+      max-width: 460px;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--glass-border);
-      border-radius: var(--radius-xl);
-      padding: 26px 20px;
+      border-radius: var(--radius);
+      padding: 24px 20px;
       box-shadow:
-        inset 0 1px 1px var(--glass-highlight),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.05),
-        0 24px 60px rgba(0, 0, 0, 0.55);
+        0 20px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 241, 184, 0.22);
+      position: relative;
       overflow: hidden;
     }
 
-    .glass-card::before {
+    .panel::before {
       content: "";
       position: absolute;
-      top: 0;
-      left: 12%;
-      right: 12%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(252, 227, 138, 0.65), transparent);
-      pointer-events: none;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-2), var(--rose), var(--gold-2), transparent);
+      opacity: 0.9;
     }
 
-    /* Typography */
-    .brand-badge {
+    .badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(252, 227, 138, 0.1);
-      border: 1px solid rgba(252, 227, 138, 0.28);
+      background: rgba(245, 200, 91, 0.13);
+      border: 1px solid rgba(245, 200, 91, 0.36);
       color: var(--gold-1);
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 32px;
+      font-size: 11px;
       font-weight: 700;
-      line-height: 1.15;
-      background: linear-gradient(135deg, #fff8dc 0%, #fce38a 45%, #d49e2a 100%);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .gold-text {
+      background: linear-gradient(120deg, #fff6cc 0%, #f5c85b 38%, #ff9eb5 68%, #f5c85b 100%);
+      background-size: 220% auto;
       -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 5s linear infinite;
     }
 
-    .hero-sub {
-      font-size: 13.5px;
-      color: var(--text-soft);
-      margin-bottom: 22px;
+    @keyframes shimmer {
+      to { background-position: 220% center; }
     }
 
-    .center { text-align: center; }
-
-    /* Form Controls */
-    .field {
-      margin-bottom: 16px;
+    h1.serif, h2.serif {
+      font-family: "Playfair Display", "Noto Sans Devanagari", Georgia, serif;
+      margin: 0;
     }
 
-    .field label {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
+    /* Creator Form */
+    .creator-head {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .creator-head h1 {
+      font-size: clamp(1.55rem, 6vw, 2rem);
+      margin-top: 10px;
+      line-height: 1.25;
+    }
+    .creator-head p {
+      margin: 6px 0 0;
       font-size: 13px;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    label {
+      display: block;
+      font-size: 12.5px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.92);
-      margin-bottom: 7px;
-    }
-
-    .field label span.hi {
-      font-size: 11.5px;
-      font-weight: 500;
       color: var(--gold-1);
-      opacity: 0.85;
+      letter-spacing: 0.2px;
     }
 
-    .glass-input {
+    .chip-btn {
+      background: rgba(245, 200, 91, 0.14);
+      border: 1px solid rgba(245, 200, 91, 0.35);
+      color: var(--gold-1);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      cursor: pointer;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="url"],
+    textarea {
       width: 100%;
-      background: rgba(10, 6, 22, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius-md);
-      padding: 13px 15px;
-      color: #ffffff;
-      font-size: 15px;
       font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      background: rgba(11, 7, 24, 0.78);
+      border: 1px solid rgba(255, 241, 184, 0.2);
+      border-radius: 14px;
+      padding: 12px 14px;
       outline: none;
-      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+      transition: border-color 0.2s, box-shadow 0.2s;
       color-scheme: dark;
     }
 
-    .glass-input::placeholder {
-      color: rgba(255, 255, 255, 0.36);
+    input:focus, textarea:focus {
+      border-color: var(--gold-2);
+      box-shadow: 0 0 0 3px rgba(245, 200, 91, 0.16);
     }
 
-    .glass-input:focus {
-      border-color: rgba(252, 227, 138, 0.72);
-      background: rgba(15, 9, 32, 0.65);
-      box-shadow: 0 0 0 3px rgba(252, 227, 138, 0.14);
-    }
-
-    textarea.glass-input {
-      min-height: 92px;
+    textarea {
+      min-height: 88px;
       resize: vertical;
+      line-height: 1.5;
     }
 
-    /* Photo Uploader */
-    .upload-box {
-      position: relative;
+    /* Photo Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(9, 5, 20, 0.72);
+      border: 1px solid rgba(255, 241, 184, 0.14);
+      border-radius: 13px;
+      padding: 4px;
+      margin-bottom: 10px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(245, 200, 91, 0.28), rgba(255, 92, 138, 0.22));
+      color: var(--gold-1);
+      box-shadow: inset 0 0 0 1px rgba(245, 200, 91, 0.45);
+    }
+
+    .photo-pane { display: none; }
+    .photo-pane.active { display: block; }
+
+    .upload-drop {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px dashed rgba(245, 200, 91, 0.42);
+      background: rgba(11, 7, 24, 0.55);
+      cursor: pointer;
+    }
+    .upload-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold-2);
+      background: rgba(245, 200, 91, 0.1);
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 16px;
-      border-radius: var(--radius-md);
-      border: 1.5px dashed rgba(252, 227, 138, 0.38);
-      background: rgba(255, 255, 255, 0.04);
-      cursor: pointer;
-      transition: all 0.25s;
-      text-align: center;
+      font-size: 20px;
+      flex-shrink: 0;
     }
-
-    .upload-box:active {
-      transform: scale(0.99);
-      background: rgba(252, 227, 138, 0.08);
+    .upload-info {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
     }
-
-    .upload-box input {
-      display: none;
-    }
-
-    .upload-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--gold-1);
-    }
-
-    .upload-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .preview-grid {
-      display: flex;
-      gap: 10px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .preview-item {
-      position: relative;
-      width: 74px;
-      height: 74px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1.5px solid rgba(252, 227, 138, 0.6);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-    }
-
-    .preview-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .remove-photo {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(0, 0, 0, 0.72);
-      color: #fff;
+    .upload-info strong {
+      display: block;
+      color: var(--text);
       font-size: 13px;
-      line-height: 1;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
+    }
+    .hint-note {
+      margin: 6px 2px 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
     }
 
     /* Buttons */
     .btn {
       width: 100%;
       border: none;
-      border-radius: var(--radius-md);
-      padding: 14px 18px;
+      border-radius: 14px;
+      padding: 14px 16px;
       font-family: inherit;
       font-size: 15px;
       font-weight: 700;
@@ -330,1057 +360,1495 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.18s ease, box-shadow 0.25s ease, opacity 0.2s;
-      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-
-    .btn:active {
-      transform: scale(0.975);
-    }
+    .btn:active { transform: scale(0.97); }
 
     .btn-gold {
-      background: linear-gradient(135deg, #fce38a 0%, #e5b84b 52%, #c99223 100%);
-      color: #180c02;
-      box-shadow: 0 10px 28px rgba(229, 184, 75, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      background: linear-gradient(135deg, #ffe9a0 0%, #f3be42 52%, #d98d1a 100%);
+      color: #201200;
+      box-shadow: 0 10px 28px rgba(243, 190, 66, 0.32);
     }
 
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.09);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(14px);
+    .btn-wa {
+      background: linear-gradient(135deg, #25d366 0%, #16a34a 100%);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.28);
     }
 
-    .btn-whatsapp {
-      background: linear-gradient(135deg, #25d366, #128c7e);
-      color: #ffffff;
-      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.26);
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 241, 184, 0.22);
     }
 
-    .btn-row {
+    /* Share Box */
+    .share-box {
+      display: none;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(245, 200, 91, 0.22);
+    }
+    .share-box.show {
+      display: block;
+      animation: fadeUp 0.4s ease;
+    }
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #86efac;
+      background: rgba(22, 163, 74, 0.15);
+      border: 1px solid rgba(134, 239, 172, 0.32);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .stats-pill.warn {
+      color: #fde68a;
+      background: rgba(217, 119, 6, 0.18);
+      border-color: rgba(253, 230, 138, 0.35);
+    }
+    .link-input {
+      font-size: 12.5px !important;
+      color: var(--muted) !important;
+      padding: 10px 12px !important;
+      margin-bottom: 10px;
+      text-overflow: ellipsis;
+    }
+    .share-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 10px;
+      margin-bottom: 10px;
     }
 
-    /* Result / Share Section */
-    .result-panel {
-      margin-top: 22px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      animation: fadeUp 0.4s ease;
+    /* Vault Screen */
+    .vault-panel {
+      text-align: center;
+      padding: 32px 22px;
     }
-
-    .link-box {
+    .lock-orb {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 233, 160, 0.35), rgba(245, 200, 91, 0.08));
+      border: 1px solid rgba(245, 200, 91, 0.5);
       display: flex;
-      gap: 8px;
       align-items: center;
-      background: rgba(0, 0, 0, 0.38);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: var(--radius-md);
-      padding: 6px 6px 6px 12px;
-      margin: 12px 0;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: 0 0 36px rgba(245, 200, 91, 0.25);
+      animation: floatY 3.2s ease-in-out infinite;
     }
-
-    .link-box input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--gold-1);
-      font-size: 12.5px;
-      outline: none;
-      min-width: 0;
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
     }
-
-    .link-box button {
-      width: auto;
-      padding: 9px 14px;
+    .vault-panel h2 {
+      font-size: 1.8rem;
+      margin: 10px 0 8px;
+    }
+    .vault-panel p {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 0 0 20px;
+      line-height: 1.5;
+    }
+    .err-msg {
+      color: var(--danger);
       font-size: 13px;
-      border-radius: 10px;
+      min-height: 20px;
+      margin: 8px 0 12px;
+      font-weight: 600;
+    }
+    .shake {
+      animation: shake 0.42s cubic-bezier(.36, .07, .19, .97) both;
+    }
+    @keyframes shake {
+      10%, 90% { transform: translateX(-4px); }
+      20%, 80% { transform: translateX(6px); }
+      30%, 50%, 70% { transform: translateX(-8px); }
+      40%, 60% { transform: translateX(8px); }
     }
 
-    /* QR Code Display with Pure White Quiet Zone */
-    .qr-wrapper {
+    /* Gift Opening Ceremony */
+    .gift-stage {
+      text-align: center;
+      width: 100%;
+      max-width: 380px;
+    }
+    .gift-wrap {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      margin: 26px auto 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: wobble 2.1s ease-in-out infinite;
+    }
+    .gift-glow {
+      position: absolute;
+      inset: -24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 200, 91, 0.52), rgba(255, 92, 138, 0.18) 45%, transparent 72%);
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.95); opacity: 0.72; }
+      50% { transform: scale(1.16); opacity: 1; }
+    }
+    @keyframes wobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-4deg) scale(1.03); }
+      40% { transform: rotate(4deg) scale(1.04); }
+      60% { transform: rotate(-2deg) scale(1.02); }
+    }
+    .gift-box {
+      position: relative;
+      width: 118px;
+      height: 92px;
+      background: linear-gradient(145deg, #e11d48, #9f1239);
+      border-radius: 10px 10px 16px 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 -8px 18px rgba(0, 0, 0, 0.25);
+      transform: translateY(16px);
+    }
+    .gift-box::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 22px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #f3be42, #fff1b8, #d98d1a);
+    }
+    .gift-lid {
+      position: absolute;
+      top: -22px;
+      left: -8px;
+      width: 134px;
+      height: 30px;
+      background: linear-gradient(145deg, #f43f5e, #be123c);
+      border-radius: 8px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 22px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #f3be42, #fff1b8, #d98d1a);
+    }
+    .gift-bow {
+      position: absolute;
+      top: -24px; left: 50%;
+      transform: translateX(-50%);
+      width: 58px; height: 26px;
+      display: flex; justify-content: space-between;
+    }
+    .gift-bow span {
+      width: 28px; height: 26px;
+      border: 6px solid #f7d06b;
+      border-radius: 50% 50% 10% 50%;
+      transform: rotate(-28deg);
+      box-shadow: inset 0 0 8px rgba(255,255,255,0.45);
+    }
+    .gift-bow span:last-child {
+      border-radius: 50% 50% 50% 10%;
+      transform: rotate(28deg);
+    }
+
+    .gift-wrap.opening {
+      animation: none;
+    }
+    .gift-wrap.opening .gift-lid {
+      transform: translate(28px, -110px) rotate(32deg);
+      opacity: 0;
+    }
+    .gift-wrap.opening .gift-glow {
+      transform: scale(2.8);
+      opacity: 0;
+      transition: transform 0.7s ease, opacity 0.7s ease;
+    }
+
+    .tap-hint {
+      font-size: 14px;
+      color: var(--gold-1);
+      font-weight: 600;
+      margin-top: 8px;
+      animation: pulseText 1.7s ease-in-out infinite;
+    }
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+
+    /* Grand Birthday Card */
+    .card-shell {
+      width: 100%;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      margin: 16px 0 12px;
+      gap: 12px;
     }
 
-    .qr-frame {
-      background: #ffffff;
-      padding: 14px;
-      border-radius: 20px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(252, 227, 138, 0.45);
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 0 4px;
+    }
+
+    .audio-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-    }
-
-    #qrCanvas {
-      width: 210px;
-      height: 210px;
-      display: block;
-      image-rendering: pixelated;
-    }
-
-    .qr-note {
-      margin-top: 10px;
-      font-size: 11.5px;
-      color: var(--text-soft);
-      background: rgba(252, 227, 138, 0.08);
-      border: 1px solid rgba(252, 227, 138, 0.22);
-      border-radius: 12px;
-      padding: 8px 12px;
-      text-align: center;
-      line-height: 1.45;
-    }
-
-    /* Lock Screen */
-    .lock-icon-wrap {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 16px;
-      border-radius: 24px;
-      background: linear-gradient(145deg, rgba(252, 227, 138, 0.2), rgba(124, 58, 237, 0.2));
-      border: 1px solid rgba(252, 227, 138, 0.35);
-      display: grid;
-      place-items: center;
-      font-size: 34px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .error-msg {
-      color: var(--danger);
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-top: 10px;
-      min-height: 18px;
-      text-align: center;
-    }
-
-    .shake {
-      animation: shakeAnim 0.38s ease;
-    }
-
-    @keyframes shakeAnim {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      50% { transform: translateX(8px); }
-      75% { transform: translateX(-6px); }
-    }
-
-    /* Gift Box Stage */
-    .gift-stage {
-      padding: 28px 10px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .gift-emoji {
-      font-size: 96px;
-      display: inline-block;
-      filter: drop-shadow(0 18px 28px rgba(252, 227, 138, 0.32));
-      animation: giftBounce 1.8s ease-in-out infinite;
-    }
-
-    @keyframes giftBounce {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-12px) scale(1.06); }
-    }
-
-    /* Celebration Reveal Card */
-    .celebration-header {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .receiver-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 34px;
-      font-weight: 700;
-      background: linear-gradient(135deg, #ffffff 0%, #fce38a 55%, #e5b84b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.2;
-      margin: 4px 0 8px;
-    }
-
-    .dob-pill {
-      display: inline-block;
-      padding: 5px 14px;
+      gap: 6px;
+      padding: 7px 13px;
       border-radius: 999px;
+      border: 1px solid rgba(245, 200, 91, 0.38);
+      background: rgba(20, 12, 42, 0.8);
+      color: var(--gold-1);
       font-size: 12px;
       font-weight: 600;
-      color: var(--gold-1);
-      background: rgba(252, 227, 138, 0.1);
-      border: 1px solid rgba(252, 227, 138, 0.25);
+      cursor: pointer;
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq-bars i {
+      display: block;
+      width: 2.5px;
+      height: 100%;
+      background: var(--gold-2);
+      border-radius: 2px;
+      animation: eq 0.7s ease-in-out infinite alternate;
+    }
+    .eq-bars i:nth-child(2) { animation-delay: -0.25s; }
+    .eq-bars i:nth-child(3) { animation-delay: -0.5s; }
+    .audio-pill.muted .eq-bars i {
+      animation: none;
+      height: 3px;
+      opacity: 0.45;
+    }
+    @keyframes eq {
+      from { height: 3px; }
+      to { height: 12px; }
     }
 
+    .birthday-panel {
+      text-align: center;
+      padding: 28px 20px 26px;
+    }
+
+    /* Spinning Golden Halo Photo Showcase */
     .photo-showcase {
-      display: flex;
-      gap: 12px;
+      position: relative;
+      width: 184px;
+      height: 184px;
+      margin: 16px auto 18px;
+      display: none;
+      align-items: center;
       justify-content: center;
-      margin: 18px 0;
-      flex-wrap: wrap;
     }
-
-    .photo-card {
-      width: 100%;
-      max-width: 240px;
-      aspect-ratio: 1 / 1;
-      border-radius: 22px;
+    .photo-showcase.show {
+      display: flex;
+    }
+    .photo-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #ffe9a0, #f5c85b, #ff5c8a, #7c3aed, #f5c85b, #ffe9a0);
+      padding: 4px;
+      animation: spinSlow 7s linear infinite;
+      box-shadow: 0 0 42px rgba(245, 200, 91, 0.35);
+    }
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+    .photo-inner {
+      position: relative;
+      z-index: 1;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
       overflow: hidden;
-      border: 2px solid rgba(252, 227, 138, 0.55);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-      background: rgba(255, 255, 255, 0.05);
+      background: #140b29;
+      border: 3px solid #120924;
     }
-
-    .photo-showcase.two-photos .photo-card {
-      width: calc(50% - 6px);
-      max-width: 190px;
-    }
-
-    .photo-card img {
+    .photo-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      animation: kenBurns 11s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      from { transform: scale(1); }
+      to { transform: scale(1.13); }
     }
 
-    .message-glass {
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: var(--radius-lg);
-      padding: 18px 16px;
-      margin: 16px 0;
-      text-align: center;
+    /* Royal Cake Hero (if no photo) */
+    .cake-hero {
+      display: none;
+      margin: 18px auto 16px;
+      width: 150px;
+      height: 132px;
       position: relative;
     }
+    .cake-hero.show {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .hero-cake-emoji {
+      font-size: 92px;
+      line-height: 1;
+      filter: drop-shadow(0 10px 26px rgba(245, 200, 91, 0.4));
+      animation: floatY 2.8s ease-in-out infinite;
+    }
 
-    .message-text {
-      font-size: 15.5px;
-      color: rgba(255, 255, 255, 0.94);
-      white-space: pre-wrap;
+    .bday-title {
+      font-family: "Playfair Display", "Noto Sans Devanagari", Georgia, serif;
+      font-size: clamp(1.9rem, 7.6vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin: 4px 0 12px;
       word-break: break-word;
-      line-height: 1.65;
     }
 
-    .from-sign {
-      margin-top: 14px;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 16px;
-      color: var(--gold-1);
-    }
-
-    .music-pill {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      padding: 6px 12px;
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      font-size: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 241, 184, 0.22);
+      color: var(--gold-1);
+      font-size: 13px;
       font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .msg-card {
+      background: rgba(9, 5, 22, 0.56);
+      border: 1px solid rgba(245, 200, 91, 0.22);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .msg-text {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: #fffaf0;
+      margin: 0;
+      white-space: pre-wrap;
+      min-height: 28px;
+    }
+    .msg-divider {
+      width: 48px;
+      height: 1px;
+      margin: 14px auto 10px;
+      background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
+    }
+    .msg-sender {
+      font-family: "Playfair Display", "Noto Sans Devanagari", Georgia, serif;
+      font-style: italic;
+      font-size: 14.5px;
+      color: var(--gold-1);
+      font-weight: 600;
+    }
+
+    /* Interactive Blow-Out Candles */
+    .wish-bar {
+      padding: 12px 12px 10px;
+      border-radius: 16px;
+      background: rgba(245, 200, 91, 0.06);
+      border: 1px solid rgba(245, 200, 91, 0.16);
+    }
+    .candles {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 4px 0 8px;
+    }
+    .candle {
+      width: 14px;
+      height: 44px;
+      position: relative;
       cursor: pointer;
-      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-top: 14px;
+    }
+    .candle-body {
+      width: 12px;
+      height: 28px;
+      border-radius: 4px 4px 2px 2px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #fff1b8,
+        #fff1b8 4px,
+        #ff5c8a 4px,
+        #ff5c8a 8px
+      );
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+    .flame {
+      position: absolute;
+      top: 0;
+      width: 11px;
+      height: 16px;
+      border-radius: 50% 50% 45% 45%;
+      background: radial-gradient(circle at 50% 72%, #fff 0%, #ffe066 45%, #ff7b00 90%);
+      box-shadow: 0 0 14px #ffb703, 0 0 26px rgba(255, 183, 3, 0.65);
+      animation: flicker 0.18s ease-in-out infinite alternate;
+      transform-origin: center bottom;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    @keyframes flicker {
+      from { transform: scale(0.92, 1.05) rotate(-3deg); }
+      to { transform: scale(1.06, 0.94) rotate(3deg); }
+    }
+    .candle.blown .flame {
+      opacity: 0;
+      transform: scale(0);
+      pointer-events: none;
+    }
+    .wish-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Subtle Tiny Footer Link */
+    .tiny-footer {
+      text-align: center;
+      margin-top: 6px;
+      padding-bottom: 4px;
+    }
+    .tiny-create-link {
+      background: none;
+      border: none;
+      color: rgba(185, 173, 201, 0.56);
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: 0.2px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+    .tiny-create-link:active {
+      color: var(--gold-1);
     }
 
     /* Toast Notification */
     .toast {
       position: fixed;
-      bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(90px);
-      background: rgba(18, 12, 34, 0.92);
-      border: 1px solid rgba(252, 227, 138, 0.45);
-      color: #fff;
-      padding: 11px 20px;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      z-index: 99;
+      background: rgba(18, 11, 36, 0.94);
+      border: 1px solid rgba(245, 200, 91, 0.42);
+      color: var(--gold-1);
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      backdrop-filter: blur(18px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-      z-index: 99;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      white-space: nowrap;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .hidden { display: none !important; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .fade-in { animation: fadeUp 0.45s ease; }
-
-    .footer-credit {
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: 90vw;
       text-align: center;
-      margin-top: 18px;
-      font-size: 11.5px;
-      color: var(--text-muted);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
   </style>
 </head>
 <body>
-  <div class="ambient-bg">
+  <div class="aurora">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
+  <div class="light-wave"></div>
+  <canvas id="fxCanvas"></canvas>
 
-  <canvas id="confettiCanvas"></canvas>
-
-  <main class="app-shell">
-
-    <!-- ===================== 1. CREATOR VIEW ===================== -->
-    <section id="creatorView" class="glass-card fade-in">
-      <div class="center">
-        <div class="brand-badge">✦ Luxury Edition ✦</div>
-        <h1 class="hero-title">Happy Birthday</h1>
-        <p class="hero-sub">Create a password-locked birthday surprise<br />प्रीमियम पासवर्ड-लॉक्ड बर्थडे सरप्राइज़ बनाएं</p>
-      </div>
-
-      <form id="createForm">
-        <div class="field">
-          <label for="inName">
-            <span>Birthday Person's Name</span>
-            <span class="hi">जिनका जन्मदिन है</span>
-          </label>
-          <input id="inName" class="glass-input" type="text" placeholder="e.g. Riya / Rahul" required maxlength="45" />
-        </div>
-
-        <div class="field">
-          <label for="inDob">
-            <span>Date of Birth (Password)</span>
-            <span class="hi">जन्मतिथि / पासवर्ड</span>
-          </label>
-          <input id="inDob" class="glass-input" type="date" required />
-        </div>
-
-        <div class="field">
-          <label for="inMsg">
-            <span>Birthday Message</span>
-            <span class="hi">प्यारा सा मैसेज लिखें</span>
-          </label>
-          <textarea id="inMsg" class="glass-input" placeholder="Wishing you a magical birthday filled with joy, love, and success..." required maxlength="360"></textarea>
-        </div>
-
-        <div class="field">
-          <label for="inFrom">
-            <span>Your Name (From)</span>
-            <span class="hi">आपका नाम</span>
-          </label>
-          <input id="inFrom" class="glass-input" type="text" placeholder="e.g. Aditya" required maxlength="40" />
-        </div>
-
-        <div class="field">
-          <label>
-            <span>Add Photos (Optional, max 2)</span>
-            <span class="hi">फोटो चुनें</span>
-          </label>
-          <label class="upload-box" for="inPhotos">
-            <input id="inPhotos" type="file" accept="image/*" multiple />
-            <div class="upload-title">📷 Choose Photos / गैलरी से फोटो चुनें</div>
-            <div class="upload-sub">Auto-optimized for HD Birthday Card & Link</div>
-          </label>
-          <div id="previewGrid" class="preview-grid"></div>
-        </div>
-
-        <button type="submit" class="btn btn-gold">
-          ✨ Lock & Generate Surprise / सरप्राइज़ तैयार करें
-        </button>
-      </form>
-
-      <!-- Generated Output -->
-      <div id="resultPanel" class="result-panel hidden">
-        <div class="center">
-          <div class="brand-badge">🎉 Ready to Share</div>
-          <p style="font-size:13.5px; color:var(--text-soft);">आपका सरप्राइज़ लिंक और QR कोड तैयार है!</p>
-        </div>
-
-        <div class="link-box">
-          <input id="shareLinkInput" type="text" readonly />
-          <button id="copyBtn" type="button" class="btn btn-gold">Copy</button>
-        </div>
-
-        <div class="btn-row">
-          <button id="whatsappBtn" type="button" class="btn btn-whatsapp">WhatsApp</button>
-          <button id="previewBtn" type="button" class="btn btn-glass">👁 Preview</button>
-        </div>
-
-        <div class="qr-wrapper">
-          <div class="qr-frame">
-            <canvas id="qrCanvas" width="600" height="600"></canvas>
-          </div>
-          <div id="qrNote" class="qr-note">
-            Scan with any camera or QR scanner / किसी भी स्कैनर से तुरंत स्कैन करें
-          </div>
-        </div>
-
-        <button id="downloadQrBtn" type="button" class="btn btn-glass">
-          ⬇ Download QR Code / QR कोड डाउनलोड करें
-        </button>
-      </div>
-    </section>
-
-    <!-- ===================== 2. LOCK VIEW ===================== -->
-    <section id="lockView" class="glass-card fade-in hidden">
-      <div class="center">
-        <div class="lock-icon-wrap">🔐</div>
-        <div class="brand-badge">✦ Secret Birthday Vault ✦</div>
-        <h2 class="hero-title" style="font-size:28px;">Surprise Locked</h2>
-        <p class="hero-sub">Enter your Date of Birth to unlock<br />खोलने के लिए अपनी सही जन्मतिथि (DOB) चुनें</p>
+  <!-- 1. CREATOR VIEW -->
+  <section id="viewCreator" class="view active">
+    <div class="panel">
+      <div class="creator-head">
+        <div class="badge">👑 Royal Birthday Studio</div>
+        <h1 class="serif gold-text">बर्थडे सरप्राइज़ बनाएँ</h1>
+        <p>प्रीमियम कार्ड, म्यूज़िक, आवाज़ और सीक्रेट DOB लॉक</p>
       </div>
 
       <div class="field">
-        <label for="unlockDob">
-          <span>Your Date of Birth</span>
-          <span class="hi">अपना बर्थडे (DOB) चुनें</span>
-        </label>
-        <input id="unlockDob" class="glass-input" type="date" />
+        <label for="inName">जिनका बर्थडे है (Name)</label>
+        <input id="inName" type="text" placeholder="जैसे: Gautam / Priya" maxlength="40" autocomplete="off" />
       </div>
 
-      <button id="unlockBtn" type="button" class="btn btn-gold">
-        🔓 Unlock Surprise / अनलॉक करें
-      </button>
+      <div class="field">
+        <label for="inDob">जन्मतिथि — पासवर्ड लॉक (DOB)</label>
+        <input id="inDob" type="date" />
+      </div>
 
-      <div id="lockError" class="error-msg"></div>
-    </section>
+      <div class="field">
+        <label for="inSender">भेजने वाले का नाम (Your Name)</label>
+        <input id="inSender" type="text" value="ADITYA GUPTA" placeholder="अपना नाम लिखें" maxlength="40" autocomplete="off" />
+      </div>
 
-    <!-- ===================== 3. GIFT BOX VIEW ===================== -->
-    <section id="giftView" class="glass-card fade-in hidden">
-      <div id="giftBoxTrigger" class="gift-stage">
-        <div class="brand-badge">✨ Password Verified ✨</div>
-        <div style="margin: 18px 0;">
-          <span class="gift-emoji">🎁</span>
+      <div class="field">
+        <div class="label-row">
+          <label for="inMsg" style="margin:0;">प्यारा बर्थडे मैसेज</label>
+          <button type="button" id="btnRandMsg" class="chip-btn">✨ नई विश</button>
         </div>
-        <h2 class="hero-title" style="font-size:28px;">Tap to Open Gift</h2>
-        <p class="hero-sub" style="margin-bottom:0;">अपना बर्थडे सरप्राइज़ खोलने के लिए गिफ्ट पर टैप करें</p>
-      </div>
-    </section>
-
-    <!-- ===================== 4. CELEBRATION VIEW ===================== -->
-    <section id="celebrationView" class="glass-card fade-in hidden">
-      <button id="musicToggle" type="button" class="music-pill">🔊 Music</button>
-
-      <div class="celebration-header">
-        <div class="brand-badge">👑 Happy Birthday 👑</div>
-        <h1 id="outName" class="receiver-name">Happy Birthday!</h1>
-        <div id="outDob" class="dob-pill"></div>
+        <textarea id="inMsg" maxlength="320" placeholder="दिल से एक प्यारा मैसेज लिखें...">आपकी मुस्कान यूँ ही चमकती रहे और यह नया साल ख़ुशियों, कामयाबी और सेहत से भरा रहे। जन्मदिन की ढेर सारी बधाई! ✨</textarea>
       </div>
 
-      <div id="photoShowcase" class="photo-showcase hidden"></div>
+      <div class="field">
+        <label>फोटो विकल्प (लिंक छोटा रखने के लिए)</label>
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-mode="upload">गैलरी फोटो</button>
+          <button type="button" class="tab-btn" data-mode="url">फोटो लिंक</button>
+          <button type="button" class="tab-btn" data-mode="none">बिना फोटो</button>
+        </div>
 
-      <div class="message-glass">
-        <p id="outMsg" class="message-text"></p>
-        <div id="outFrom" class="from-sign"></div>
+        <div id="paneUpload" class="photo-pane active">
+          <label class="upload-drop" for="inFile">
+            <div id="uploadThumb" class="upload-thumb">📷</div>
+            <div class="upload-info">
+              <strong id="uploadTitle">गैलरी से फोटो चुनें</strong>
+              <span id="uploadMeta">ऑटो-कंप्रेस ताकि लिंक छोटा और तेज़ रहे</span>
+            </div>
+          </label>
+          <input id="inFile" type="file" accept="image/*" hidden />
+        </div>
+
+        <div id="paneUrl" class="photo-pane">
+          <input id="inPhotoUrl" type="url" placeholder="https://... (इमेज का डायरेक्ट लिंक)" />
+          <div class="hint-note">सबसे छोटा WhatsApp लिंक और HD फोटो के लिए इमेज URL डालें।</div>
+        </div>
+
+        <div id="paneNone" class="photo-pane">
+          <div class="hint-note">बिना फोटो के एनिमेटेड रॉयल केक दिखेगा और लिंक बिल्कुल छोटा बनेगा ⚡</div>
+        </div>
       </div>
 
-      <button id="downloadBannerBtn" type="button" class="btn btn-gold" style="margin-bottom:10px;">
-        🖼 Download HD Birthday Card / कार्ड डाउनलोड करें
-      </button>
+      <button type="button" id="btnGenerate" class="btn btn-gold">✨ सरप्राइज़ लिंक तैयार करें</button>
 
-      <button id="createNewBtn" type="button" class="btn btn-glass">
-        ✨ Create Your Own Surprise / नया सरप्राइज़ बनाएं
-      </button>
-    </section>
+      <div id="shareBox" class="share-box">
+        <div id="linkStats" class="stats-pill">लिंक तैयार है</div>
+        <input id="shareLinkPreview" class="link-input" type="text" readonly />
+        <div class="share-actions">
+          <button type="button" id="btnWhatsapp" class="btn btn-wa">WhatsApp भेजें</button>
+          <button type="button" id="btnCopy" class="btn btn-soft">लिंक कॉपी करें</button>
+        </div>
+        <button type="button" id="btnPreview" class="btn btn-soft">सरप्राइज़ खोलकर देखें</button>
+      </div>
+    </div>
+  </section>
 
-    <div class="footer-credit">Crafted with Royal Glass UI ✨</div>
-  </main>
+  <!-- 2. SECRET VAULT (DOB LOCK) -->
+  <section id="viewVault" class="view center-y">
+    <div id="vaultCard" class="panel vault-panel">
+      <div class="lock-orb">🔒</div>
+      <div class="badge">✦ Secret Birthday Vault ✦</div>
+      <h2 class="serif gold-text">सरप्राइज़ लॉक है</h2>
+      <p>अपना ख़ास गिफ्ट खोलने के लिए सही जन्मतिथि (DOB) चुनें</p>
+      <input id="vaultDob" type="date" aria-label="Date of Birth" />
+      <div id="vaultError" class="err-msg"></div>
+      <button type="button" id="btnUnlock" class="btn btn-gold">अनलॉक करें</button>
+    </div>
+  </section>
+
+  <!-- 3. GIFT OPENING CEREMONY -->
+  <section id="viewGift" class="view center-y">
+    <div class="gift-stage">
+      <div class="badge">✨ पासवर्ड वेरिफ़ाइड ✨</div>
+      <div id="giftWrap" class="gift-wrap" role="button" tabindex="0" aria-label="Open Birthday Gift">
+        <div class="gift-glow"></div>
+        <div class="gift-box">
+          <div class="gift-lid">
+            <div class="gift-bow"><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+      <h2 class="serif gold-text" style="font-size: 1.9rem; margin-bottom: 6px;">गिफ्ट खोलने के लिए टैप करें</h2>
+      <div class="tap-hint">म्यूज़िक और आतिशबाज़ी के साथ सरप्राइज़ ✨</div>
+    </div>
+  </section>
+
+  <!-- 4. UNLOCKED BIRTHDAY CARD -->
+  <section id="viewCard" class="view">
+    <div class="card-shell" id="cardShell">
+      <div class="top-bar">
+        <div class="badge">👑 Happy Birthday</div>
+        <button type="button" id="btnAudio" class="audio-pill" aria-label="Toggle Sound">
+          <span class="eq-bars"><i></i><i></i><i></i></span>
+          <span id="audioLabel">म्यूज़िक चालू</span>
+        </button>
+      </div>
+
+      <div class="panel birthday-panel">
+        <div id="photoShowcase" class="photo-showcase">
+          <div class="photo-ring"></div>
+          <div class="photo-inner">
+            <img id="cardImg" alt="Birthday Star" />
+          </div>
+        </div>
+
+        <div id="cakeHero" class="cake-hero">
+          <div class="hero-cake-emoji">🎂</div>
+        </div>
+
+        <h1 class="bday-title gold-text">
+          Happy Birthday,<br /><span id="cardName"></span>!
+        </h1>
+
+        <div id="cardDate" class="date-pill"></div>
+
+        <div class="msg-card">
+          <p id="cardMsg" class="msg-text"></p>
+          <div class="msg-divider"></div>
+          <div id="cardSender" class="msg-sender"></div>
+        </div>
+
+        <div class="wish-bar">
+          <div class="candles" id="candleStrip">
+            <div class="candle" role="button" tabindex="0" aria-label="Candle 1">
+              <span class="flame"></span><span class="candle-body"></span>
+            </div>
+            <div class="candle" role="button" tabindex="0" aria-label="Candle 2">
+              <span class="flame"></span><span class="candle-body"></span>
+            </div>
+            <div class="candle" role="button" tabindex="0" aria-label="Candle 3">
+              <span class="flame"></span><span class="candle-body"></span>
+            </div>
+          </div>
+          <div id="wishLabel" class="wish-label">विश माँगें और कैंडल पर टैप करके बुझाएँ ✨</div>
+        </div>
+      </div>
+
+      <div class="tiny-footer">
+        <button type="button" id="btnCreateOwn" class="tiny-create-link">अपना सरप्राइज़ बनाएँ</button>
+      </div>
+    </div>
+  </section>
 
   <div id="toast" class="toast"></div>
 
   <script>
-    /* ============================================================
-       UTILITIES: UTF-8 Safe Base64URL Encoding (Hindi + Emoji Safe)
-       ============================================================ */
-    function encodePayload(obj) {
-      const json = JSON.stringify(obj);
-      const bytes = new TextEncoder().encode(json);
-      let binary = '';
-      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    }
+    (() => {
+      const $ = (id) => document.getElementById(id);
 
-    function decodePayload(str) {
-      let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
-      while (b64.length % 4) b64 += '=';
-      const binary = atob(b64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      return JSON.parse(new TextDecoder().decode(bytes));
-    }
+      /* ---------- Wish Presets ---------- */
+      const WISHES = [
+        "आपकी मुस्कान यूँ ही चमकती रहे और यह नया साल ख़ुशियों, कामयाबी और सेहत से भरा रहे। जन्मदिन की ढेर सारी बधाई! ✨",
+        "हर दिन नई ख़ुशियाँ लेकर आए, आपके सारे सपने पूरे हों और ज़िंदगी में कभी किसी चीज़ की कमी न रहे। Happy Birthday! 🌟",
+        "आप जैसे ख़ास लोग ज़िंदगी को बेहद ख़ूबसूरत बना देते हैं। हमेशा खुश रहें और यूँ ही चमकते रहें। जन्मदिन मुबारक! 💖",
+        "ईश्वर आपको लंबी उम्र, अपार सफलता और ढेर सारी खुशियाँ दे। आपका यह साल अब तक का सबसे शानदार साल हो! 🎉"
+      ];
+      let wishIdx = 0;
 
-    function showToast(text) {
-      const el = document.getElementById('toast');
-      el.textContent = text;
-      el.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
-    }
+      /* ---------- State ---------- */
+      let photoMode = "upload";
+      let compressedPhoto = "";
+      let activeData = null;
+      let currentShareUrl = "";
+      let giftOpened = false;
+      let typeTimer = null;
+      let ambientTimer = null;
+      let blownCount = 0;
 
-    function formatDateNice(isoDate) {
-      if (!isoDate) return '';
-      const parts = isoDate.split('-');
-      if (parts.length !== 3) return isoDate;
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      const m = months[parseInt(parts[1], 10) - 1] || parts[1];
-      return `${parseInt(parts[2], 10)} ${m} ${parts[0]}`;
-    }
+      /* ---------- UI Helpers ---------- */
+      let toastTimer = null;
+      function showToast(msg, ms = 2400) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), ms);
+      }
 
-    function getBaseUrl() {
-      return window.location.origin + window.location.pathname;
-    }
+      function showView(id) {
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        $(id).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
 
-    /* ============================================================
-       STATE & PHOTO COMPRESSION
-       ============================================================ */
-    let uploadedPhotos = [];
-    let currentSurprise = null;
-    let lastGeneratedUrl = '';
+      function formatDobPretty(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
+        const [y, m, d] = iso.split("-").map(Number);
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        return `🎂 ${d} ${months[m - 1] || ""} ${y}`;
+      }
 
-    const inPhotos = document.getElementById('inPhotos');
-    const previewGrid = document.getElementById('previewGrid');
+      /* ---------- Base64URL & Native Compression ---------- */
+      function bytesToB64Url(u8) {
+        let bin = "";
+        for (let i = 0; i < u8.length; i += 0x8000) {
+          bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+        }
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
 
-    function compressImage(file, maxSize = 420, quality = 0.66) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            let w = img.width;
-            let h = img.height;
-            if (w > h && w > maxSize) {
-              h = Math.round((h * maxSize) / w);
-              w = maxSize;
-            } else if (h >= w && h > maxSize) {
-              w = Math.round((w * maxSize) / h);
-              h = maxSize;
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', quality));
+      function b64UrlToBytes(b64) {
+        let s = b64.replace(/-/g, "+").replace(/_/g, "/");
+        while (s.length % 4) s += "=";
+        const bin = atob(s);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      async function encodePayload(obj) {
+        const clean = {};
+        if (obj.n) clean.n = obj.n;
+        if (obj.d) clean.d = obj.d;
+        if (obj.s) clean.s = obj.s;
+        if (obj.m) clean.m = obj.m;
+        if (obj.p) clean.p = obj.p;
+        if (obj.u) clean.u = obj.u;
+
+        const rawBytes = new TextEncoder().encode(JSON.stringify(clean));
+        const rawHash = "#b=" + bytesToB64Url(rawBytes);
+
+        if (typeof CompressionStream === "function") {
+          try {
+            const cs = new CompressionStream("deflate-raw");
+            const writer = cs.writable.getWriter();
+            writer.write(rawBytes);
+            writer.close();
+            const buf = await new Response(cs.readable).arrayBuffer();
+            const zipHash = "#z=" + bytesToB64Url(new Uint8Array(buf));
+            if (zipHash.length < rawHash.length) return zipHash;
+          } catch (_) {}
+        }
+        return rawHash;
+      }
+
+      async function decodeHash(hash) {
+        if (!hash || hash.length < 4) return null;
+        try {
+          if (hash.startsWith("#z=") && typeof DecompressionStream === "function") {
+            const bytes = b64UrlToBytes(hash.slice(3));
+            const ds = new DecompressionStream("deflate-raw");
+            const writer = ds.writable.getWriter();
+            writer.write(bytes);
+            writer.close();
+            const buf = await new Response(ds.readable).arrayBuffer();
+            return JSON.parse(new TextDecoder().decode(buf));
+          }
+          if (hash.startsWith("#b=")) {
+            const bytes = b64UrlToBytes(hash.slice(3));
+            return JSON.parse(new TextDecoder().decode(bytes));
+          }
+          if (hash.startsWith("#s=")) {
+            const raw = atob(hash.slice(3));
+            const parsed = JSON.parse(decodeURIComponent(escape(raw)));
+            return {
+              n: parsed.n || parsed.name || "Friend",
+              d: parsed.d || parsed.dob || "",
+              s: parsed.s || parsed.sender || parsed.from || "ADITYA GUPTA",
+              m: parsed.m || parsed.message || parsed.msg || "",
+              p: parsed.p || parsed.photo || parsed.img || "",
+              u: parsed.u || ""
+            };
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      /* ---------- Smart Auto-Compression for Gallery Photo ---------- */
+      function compressPhoto(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("फोटो पढ़ी नहीं जा सकी"));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("यह फ़ाइल सपोर्ट नहीं है"));
+            img.onload = () => {
+              const side = Math.min(img.width, img.height);
+              const sx = (img.width - side) / 2;
+              const sy = (img.height - side) / 2;
+              const tries = [
+                { sz: 168, q: 0.56 },
+                { sz: 152, q: 0.45 },
+                { sz: 136, q: 0.36 },
+                { sz: 120, q: 0.30 },
+                { sz: 108, q: 0.25 }
+              ];
+              let best = "";
+              for (const t of tries) {
+                const canvas = document.createElement("canvas");
+                canvas.width = t.sz;
+                canvas.height = t.sz;
+                const ctx = canvas.getContext("2d");
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = "high";
+                ctx.drawImage(img, sx, sy, side, side, 0, 0, t.sz, t.sz);
+                let out = canvas.toDataURL("image/webp", t.q);
+                if (!out.startsWith("data:image/webp")) {
+                  out = canvas.toDataURL("image/jpeg", t.q);
+                }
+                best = out;
+                if (out.length <= 3200) break;
+              }
+              resolve(best);
+            };
+            img.src = reader.result;
           };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function renderPhotoPreviews() {
-      previewGrid.innerHTML = '';
-      uploadedPhotos.forEach((src, idx) => {
-        const div = document.createElement('div');
-        div.className = 'preview-item';
-        div.innerHTML = `<img src="${src}" alt="Preview" /><button type="button" class="remove-photo" data-idx="${idx}">×</button>`;
-        previewGrid.appendChild(div);
-      });
-      previewGrid.querySelectorAll('.remove-photo').forEach(btn => {
-        btn.addEventListener('click', () => {
-          uploadedPhotos.splice(Number(btn.dataset.idx), 1);
-          renderPhotoPreviews();
+          reader.readAsDataURL(file);
         });
-      });
-    }
+      }
 
-    inPhotos.addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files || []).slice(0, 2 - uploadedPhotos.length);
-      if (!files.length) return;
-      for (const file of files) {
-        try {
-          const compressed = await compressImage(file);
-          uploadedPhotos.push(compressed);
-        } catch (err) {
-          showToast('फोटो लोड करने में समस्या आई');
+      /* ---------- Upbeat Web Audio Happy Birthday Engine ---------- */
+      let audioCtx = null;
+      let masterGain = null;
+      let musicPlaying = false;
+      let musicMuted = false;
+      let musicTimer = null;
+      let playToken = 0;
+
+      // F Major bright octave (clear and loud on mobile speakers)
+      const N = {
+        R: 0,
+        F3: 174.61, A3: 220.00, Bb3: 233.08, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00,
+        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, Bb5: 932.33, C6: 1046.50
+      };
+
+      const MELODY = [
+        [N.C5, 0.75], [N.C5, 0.25], [N.D5, 1], [N.C5, 1], [N.F5, 1], [N.E5, 2],
+        [N.C5, 0.75], [N.C5, 0.25], [N.D5, 1], [N.C5, 1], [N.G5, 1], [N.F5, 2],
+        [N.C5, 0.75], [N.C5, 0.25], [N.C6, 1], [N.A5, 1], [N.F5, 1], [N.E5, 1], [N.D5, 1.5], [N.R, 0.5],
+        [N.Bb5, 0.75], [N.Bb5, 0.25], [N.A5, 1], [N.F5, 1], [N.G5, 1], [N.F5, 2.5], [N.R, 0.5]
+      ];
+
+      // Warm upbeat chords anchored to beat offsets
+      const CHORDS = [
+        [1, [N.F4, N.A4]], [4, [N.C4, N.E4, N.G4]],
+        [7, [N.C4, N.E4, N.G4]], [10, [N.F4, N.A4]],
+        [13, [N.F3, N.C4, N.F4]], [16, [N.Bb3, N.D4, N.F4]],
+        [20, [N.F3, N.C4, N.F4]], [22, [N.C4, N.E4, N.G4]], [23, [N.F3, N.C4, N.F4]]
+      ];
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.85;
+          masterGain.connect(audioCtx.destination);
         }
-      }
-      renderPhotoPreviews();
-      inPhotos.value = '';
-    });
-
-    /* ============================================================
-       100% SCANNABLE QR CODE RENDERER (Guaranteed Quiet Zone)
-       ============================================================ */
-    function drawScannableQR(text) {
-      const canvas = document.getElementById('qrCanvas');
-      const ctx = canvas.getContext('2d');
-      const size = 600;
-      canvas.width = size;
-      canvas.height = size;
-
-      // Pure white background (Essential Quiet Zone)
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, size, size);
-
-      // Type 0 = auto-detect optimal version, 'M' = reliable error correction
-      const qr = qrcode(0, 'M');
-      qr.addData(text);
-      qr.make();
-
-      const count = qr.getModuleCount();
-      const quietModules = 4; // Standard 4-module white border on all 4 sides
-      const totalModules = count + quietModules * 2;
-      const cell = Math.floor(size / totalModules);
-      const offset = Math.floor((size - cell * count) / 2);
-
-      ctx.fillStyle = '#000000';
-      for (let r = 0; r < count; r++) {
-        for (let c = 0; c < count; c++) {
-          if (qr.isDark(r, c)) {
-            ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
-          }
-        }
-      }
-    }
-
-    /* ============================================================
-       CREATOR FORM SUBMISSION
-       ============================================================ */
-    document.getElementById('createForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const n = document.getElementById('inName').value.trim();
-      const d = document.getElementById('inDob').value;
-      const m = document.getElementById('inMsg').value.trim();
-      const f = document.getElementById('inFrom').value.trim();
-
-      if (!n || !d || !m || !f) {
-        showToast('कृपया सभी ज़रूरी जानकारी भरें');
-        return;
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
       }
 
-      const fullPayload = { n, d, m, f, p: uploadedPhotos };
-      const fullUrl = `${getBaseUrl()}#s=${encodePayload(fullPayload)}`;
-      lastGeneratedUrl = fullUrl;
+      function playBell(freq, start, dur, vol = 0.28) {
+        if (!freq || !audioCtx || !masterGain) return;
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
 
-      // Smart QR URL: Keep QR compact (< 850 chars) so EVERY phone scanner reads it in 0.2s
-      let qrUrl = fullUrl;
-      const qrNote = document.getElementById('qrNote');
-      if (fullUrl.length > 850 && uploadedPhotos.length > 0) {
-        const litePayload = { n, d, m, f, p: [] };
-        qrUrl = `${getBaseUrl()}#s=${encodePayload(litePayload)}`;
-        qrNote.innerHTML = '✨ <strong>Photo is saved in the Share Link</strong> (Copy / WhatsApp से भेजें)।<br/>QR कोड इंस्टेंट-स्कैन के लिए ऑप्टिमाइज़्ड है।';
-      } else {
-        qrNote.innerHTML = 'Scan with any phone camera or QR scanner / किसी भी स्कैनर से तुरंत स्कैन करें';
+        osc1.type = "triangle";
+        osc1.frequency.setValueAtTime(freq, start);
+        osc2.type = "sine";
+        osc2.frequency.setValueAtTime(freq * 2, start);
+
+        const g2 = audioCtx.createGain();
+        g2.gain.value = 0.22;
+
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.linearRampToValueAtTime(vol, start + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+
+        osc1.connect(g);
+        osc2.connect(g2);
+        g2.connect(g);
+        g.connect(masterGain);
+
+        osc1.start(start);
+        osc2.start(start);
+        osc1.stop(start + dur + 0.02);
+        osc2.stop(start + dur + 0.02);
       }
 
-      document.getElementById('shareLinkInput').value = fullUrl;
-      drawScannableQR(qrUrl);
-
-      const panel = document.getElementById('resultPanel');
-      panel.classList.remove('hidden');
-      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      showToast('🎉 सरप्राइज़ लिंक और QR तैयार है!');
-    });
-
-    document.getElementById('copyBtn').addEventListener('click', async () => {
-      const val = document.getElementById('shareLinkInput').value;
-      try {
-        await navigator.clipboard.writeText(val);
-        showToast('✅ लिंक कॉपी हो गया!');
-      } catch {
-        const inp = document.getElementById('shareLinkInput');
-        inp.select();
-        document.execCommand('copy');
-        showToast('✅ लिंक कॉपी हो गया!');
-      }
-    });
-
-    document.getElementById('whatsappBtn').addEventListener('click', () => {
-      const name = document.getElementById('inName').value.trim();
-      const text = `🎁 *${name}*, आपके लिए एक खास Birthday Surprise है! 🎂✨\nअपनी Birth Date डालकर इसे अनलॉक करें:\n\n${lastGeneratedUrl}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-    });
-
-    document.getElementById('previewBtn').addEventListener('click', () => {
-      window.location.hash = lastGeneratedUrl.split('#')[1];
-      routeApp();
-    });
-
-    document.getElementById('downloadQrBtn').addEventListener('click', () => {
-      const qrCanvas = document.getElementById('qrCanvas');
-      const link = document.createElement('a');
-      const name = (document.getElementById('inName').value.trim() || 'Birthday').replace(/\s+/g, '-');
-      link.download = `Birthday-QR-${name}.png`;
-      link.href = qrCanvas.toDataURL('image/png');
-      link.click();
-      showToast('⬇ QR कोड डाउनलोड हो गया!');
-    });
-
-    /* ============================================================
-       RECEIVER FLOW: LOCK -> GIFT BOX -> GRAND REVEAL
-       ============================================================ */
-    function showView(id) {
-      ['creatorView', 'lockView', 'giftView', 'celebrationView'].forEach(v => {
-        document.getElementById(v).classList.toggle('hidden', v !== id);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function routeApp() {
-      const hash = window.location.hash;
-      if (hash && hash.startsWith('#s=')) {
-        try {
-          currentSurprise = decodePayload(hash.slice(3));
-          document.getElementById('unlockDob').value = '';
-          document.getElementById('lockError').textContent = '';
-          showView('lockView');
-          return;
-        } catch (err) {
-          showToast('लिंक अधूरा या गलत है');
-        }
-      }
-      currentSurprise = null;
-      showView('creatorView');
-    }
-
-    document.getElementById('unlockBtn').addEventListener('click', () => {
-      const entered = document.getElementById('unlockDob').value;
-      const errEl = document.getElementById('lockError');
-      const card = document.getElementById('lockView');
-
-      if (!entered) {
-        errEl.textContent = 'कृपया अपनी जन्मतिथि चुनें / Please select your DOB';
-        return;
-      }
-
-      if (currentSurprise && entered === currentSurprise.d) {
-        errEl.textContent = '';
-        showView('giftView');
-      } else {
-        errEl.textContent = '❌ गलत पासवर्ड! सही जन्मतिथि (DOB) डालें।';
-        card.classList.remove('shake');
-        void card.offsetWidth;
-        card.classList.add('shake');
-      }
-    });
-
-    document.getElementById('giftBoxTrigger').addEventListener('click', () => {
-      openCelebration();
-    });
-
-    function openCelebration() {
-      if (!currentSurprise) return;
-      document.getElementById('outName').textContent = `Happy Birthday, ${currentSurprise.n}!`;
-      document.getElementById('outDob').textContent = `🎂 ${formatDateNice(currentSurprise.d)}`;
-      document.getElementById('outMsg').textContent = currentSurprise.m;
-      document.getElementById('outFrom').textContent = `— With love, ${currentSurprise.f}`;
-
-      const showcase = document.getElementById('photoShowcase');
-      showcase.innerHTML = '';
-      const photos = Array.isArray(currentSurprise.p) ? currentSurprise.p : [];
-      if (photos.length > 0) {
-        showcase.classList.remove('hidden');
-        showcase.classList.toggle('two-photos', photos.length > 1);
-        photos.forEach(src => {
-          const wrap = document.createElement('div');
-          wrap.className = 'photo-card';
-          wrap.innerHTML = `<img src="${src}" alt="Birthday Memory" />`;
-          showcase.appendChild(wrap);
-        });
-      } else {
-        showcase.classList.add('hidden');
-      }
-
-      showView('celebrationView');
-      launchConfetti();
-      playBirthdayMelody();
-    }
-
-    document.getElementById('createNewBtn').addEventListener('click', () => {
-      stopMelody();
-      history.replaceState(null, '', getBaseUrl());
-      showView('creatorView');
-    });
-
-    /* ============================================================
-       HD 1080x1350 LUXURY BIRTHDAY BANNER GENERATOR (WITH PHOTO!)
-       ============================================================ */
-    function loadImageAsync(src) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = src;
-      });
-    }
-
-    function drawCoverCircle(ctx, img, cx, cy, radius) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.closePath();
-      ctx.clip();
-
-      const scale = Math.max((radius * 2) / img.width, (radius * 2) / img.height);
-      const w = img.width * scale;
-      const h = img.height * scale;
-      ctx.drawImage(img, cx - w / 2, cy - h / 2, w, h);
-      ctx.restore();
-
-      // Gold glowing ring
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius + 5, 0, Math.PI * 2);
-      ctx.lineWidth = 8;
-      const grad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
-      grad.addColorStop(0, '#fff4c2');
-      grad.addColorStop(0.5, '#e5b84b');
-      grad.addColorStop(1, '#b8841f');
-      ctx.strokeStyle = grad;
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 7) {
-      const paragraphs = text.split('\n');
-      const lines = [];
-      for (const para of paragraphs) {
-        const words = para.split(' ');
-        let line = '';
-        for (let i = 0; i < words.length; i++) {
-          const test = line ? line + ' ' + words[i] : words[i];
-          if (ctx.measureText(test).width > maxWidth && line) {
-            lines.push(line);
-            line = words[i];
-          } else {
-            line = test;
-          }
-        }
-        if (line) lines.push(line);
-      }
-      const trimmed = lines.slice(0, maxLines);
-      let currY = y;
-      for (const l of trimmed) {
-        ctx.fillText(l, x, currY);
-        currY += lineHeight;
-      }
-      return currY;
-    }
-
-    document.getElementById('downloadBannerBtn').addEventListener('click', async () => {
-      if (!currentSurprise) return;
-      showToast('✨ HD कार्ड तैयार हो रहा है...');
-
-      const W = 1080, H = 1350;
-      const canvas = document.createElement('canvas');
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext('2d');
-
-      // 1. Royal Obsidian-Purple Gradient Background
-      const bg = ctx.createRadialGradient(W * 0.5, H * 0.22, 80, W * 0.5, H * 0.5, H * 0.85);
-      bg.addColorStop(0, '#2c1259');
-      bg.addColorStop(0.55, '#120826');
-      bg.addColorStop(1, '#070311');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
-
-      // 2. Golden Star Dust & Bokeh
-      for (let i = 0; i < 65; i++) {
-        const sx = Math.random() * W;
-        const sy = Math.random() * H;
-        const sr = Math.random() * 4 + 1.5;
-        ctx.fillStyle = `rgba(252, 227, 138, ${Math.random() * 0.45 + 0.12})`;
-        ctx.beginPath();
-        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // 3. Luxury Double Gold Border
-      const goldGrad = ctx.createLinearGradient(0, 0, W, H);
-      goldGrad.addColorStop(0, '#fff2b2');
-      goldGrad.addColorStop(0.5, '#e5b84b');
-      goldGrad.addColorStop(1, '#b57e1a');
-
-      ctx.strokeStyle = goldGrad;
-      ctx.lineWidth = 4;
-      ctx.strokeRect(42, 42, W - 84, H - 84);
-      ctx.strokeStyle = 'rgba(252, 227, 138, 0.35)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(58, 58, W - 116, H - 116);
-
-      // 4. Header Typography
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#fce38a';
-      ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('✦  ROYAL BIRTHDAY WISH  ✦', W / 2, 132);
-
-      ctx.fillStyle = goldGrad;
-      ctx.font = '700 84px "Playfair Display", Georgia, serif';
-      ctx.fillText('Happy Birthday', W / 2, 228);
-
-      // Receiver Name
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '700 62px "Playfair Display", "Noto Sans Devanagari", serif';
-      ctx.fillText(currentSurprise.n, W / 2, 310);
-
-      // 5. Photo Portrait (if uploaded) OR Golden Emblem
-      const photos = Array.isArray(currentSurprise.p) ? currentSurprise.p : [];
-      let contentStartY = 735;
-
-      if (photos.length > 0) {
-        const img1 = await loadImageAsync(photos[0]);
-        if (img1) {
-          drawCoverCircle(ctx, img1, W / 2, 525, 168);
-        }
-      } else {
-        // Luxury Emblem Circle
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(W / 2, 515, 128, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(252, 227, 138, 0.1)';
-        ctx.fill();
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = goldGrad;
-        ctx.stroke();
-        ctx.font = '115px serif';
-        ctx.fillText('🎂', W / 2, 555);
-        ctx.restore();
-        contentStartY = 710;
-      }
-
-      // 6. Frosted Glass Message Card
-      const boxX = 100, boxY = contentStartY, boxW = W - 200, boxH = 385;
-      ctx.save();
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-      ctx.strokeStyle = 'rgba(252, 227, 138, 0.35)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(boxX, boxY, boxW, boxH, 32);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '500 34px "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif';
-      wrapCanvasText(ctx, currentSurprise.m, W / 2, boxY + 86, boxW - 88, 52, 5);
-
-      // 7. Footer: Date & Sender Signature
-      ctx.fillStyle = '#fce38a';
-      ctx.font = 'italic 600 40px "Playfair Display", "Noto Sans Devanagari", serif';
-      ctx.fillText(`— With love, ${currentSurprise.f}`, W / 2, boxY + boxH + 78);
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
-      ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(`🎂 ${formatDateNice(currentSurprise.d)}`, W / 2, boxY + boxH + 132);
-
-      // Download PNG
-      const link = document.createElement('a');
-      link.download = `Happy-Birthday-${currentSurprise.n.replace(/\s+/g, '-')}.png`;
-      link.href = canvas.toDataURL('image/png', 1.0);
-      link.click();
-      showToast('✅ HD बर्थडे कार्ड डाउनलोड हो गया!');
-    });
-
-    /* ============================================================
-       GOLDEN CONFETTI ENGINE (Zero Dependencies)
-       ============================================================ */
-    function launchConfetti() {
-      const canvas = document.getElementById('confettiCanvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      const colors = ['#fce38a', '#e5b84b', '#ffffff', '#a855f7', '#f472b6'];
-      const particles = Array.from({ length: 110 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * -canvas.height * 0.6,
-        w: Math.random() * 9 + 5,
-        h: Math.random() * 5 + 3,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        vy: Math.random() * 3.4 + 2.2,
-        vx: (Math.random() - 0.5) * 2.5,
-        rot: Math.random() * 360,
-        vrot: (Math.random() - 0.5) * 8
-      }));
-
-      let frames = 0;
-      function tick() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-          p.y += p.vy;
-          p.x += p.vx;
-          p.rot += p.vrot;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rot * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
-        });
-        frames++;
-        if (frames < 220) requestAnimationFrame(tick);
-        else ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-      tick();
-    }
-
-    /* ============================================================
-       OFFLINE HAPPY BIRTHDAY MUSIC CHIME (Web Audio API)
-       ============================================================ */
-    let audioCtx = null;
-    let musicMuted = false;
-
-    function playBirthdayMelody() {
-      if (musicMuted) return;
-      try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return;
-        audioCtx = new AudioContext();
-        const notes = [
-          [261.63, 0.3], [261.63, 0.2], [293.66, 0.45], [261.63, 0.45], [349.23, 0.45], [329.63, 0.8],
-          [261.63, 0.3], [261.63, 0.2], [293.66, 0.45], [261.63, 0.45], [392.00, 0.45], [349.23, 0.8]
-        ];
-        let time = audioCtx.currentTime + 0.08;
-        notes.forEach(([freq, dur]) => {
+      function playChord(freqs, start, dur) {
+        freqs.forEach(f => {
           const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, time);
-          gain.gain.setValueAtTime(0.001, time);
-          gain.gain.exponentialRampToValueAtTime(0.14, time + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(time);
-          osc.stop(time + dur + 0.02);
-          time += dur;
+          const g = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, start);
+          g.gain.setValueAtTime(0.0001, start);
+          g.gain.linearRampToValueAtTime(0.075, start + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(start);
+          osc.stop(start + dur + 0.02);
         });
-      } catch (e) {}
-    }
-
-    function stopMelody() {
-      if (audioCtx) {
-        audioCtx.close().catch(() => {});
-        audioCtx = null;
       }
-    }
 
-    document.getElementById('musicToggle').addEventListener('click', (e) => {
-      musicMuted = !musicMuted;
-      e.target.textContent = musicMuted ? '🔇 Muted' : '🔊 Music';
-      if (musicMuted) stopMelody();
-      else playBirthdayMelody();
-    });
+      function scheduleLoop(token) {
+        if (token !== playToken || musicMuted || !musicPlaying) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
 
-    /* Init */
-    window.addEventListener('hashchange', routeApp);
-    routeApp();
+        const beat = 60 / 146; // Upbeat joyful tempo (~146 BPM)
+        const base = ctx.currentTime + 0.06;
+        let offsetBeats = 0;
+
+        MELODY.forEach(([freq, len]) => {
+          playBell(freq, base + offsetBeats * beat, len * beat * 0.96, 0.26);
+          offsetBeats += len;
+        });
+
+        CHORDS.forEach(([atBeat, freqs]) => {
+          playChord(freqs, base + atBeat * beat, beat * 2.2);
+        });
+
+        const loopMs = (offsetBeats * beat + 0.45) * 1000;
+        musicTimer = setTimeout(() => scheduleLoop(token), loopMs);
+      }
+
+      function duckMusic(active) {
+        if (!audioCtx || !masterGain) return;
+        const t = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(t);
+        masterGain.gain.setTargetAtTime(active ? 0.28 : 0.85, t, 0.14);
+      }
+
+      let voiceGuard = null;
+      function speakGreeting(name) {
+        if (musicMuted || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          clearTimeout(voiceGuard);
+          const cleanName = (name || "Friend").trim();
+          const text = `Happy Birthday to you! Happy Birthday to you! Happy Birthday dear ${cleanName}! Happy Birthday to you!`;
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-IN";
+          u.rate = 1.04;
+          u.pitch = 1.1;
+          u.volume = 1;
+          const voices = window.speechSynthesis.getVoices();
+          const preferred = voices.find(v => /en[-_]IN/i.test(v.lang)) ||
+                            voices.find(v => /en[-_]GB|en[-_]US/i.test(v.lang));
+          if (preferred) u.voice = preferred;
+          duckMusic(true);
+          u.onend = () => { clearTimeout(voiceGuard); duckMusic(false); };
+          u.onerror = () => { clearTimeout(voiceGuard); duckMusic(false); };
+          voiceGuard = setTimeout(() => duckMusic(false), 7500);
+          window.speechSynthesis.speak(u);
+        } catch (_) {
+          duckMusic(false);
+        }
+      }
+
+      function startCelebrationAudio(name) {
+        musicMuted = false;
+        musicPlaying = true;
+        playToken++;
+        clearTimeout(musicTimer);
+        updateAudioUi();
+        ensureAudio();
+        scheduleLoop(playToken);
+        setTimeout(() => speakGreeting(name), 380);
+      }
+
+      function stopAllAudio() {
+        musicPlaying = false;
+        playToken++;
+        clearTimeout(musicTimer);
+        clearTimeout(voiceGuard);
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+        updateAudioUi();
+      }
+
+      function updateAudioUi() {
+        const pill = $("btnAudio");
+        const label = $("audioLabel");
+        if (musicMuted || !musicPlaying) {
+          pill.classList.add("muted");
+          label.textContent = "साउंड बंद";
+        } else {
+          pill.classList.remove("muted");
+          label.textContent = "म्यूज़िक चालू";
+        }
+      }
+
+      $("btnAudio").addEventListener("click", () => {
+        if (!musicPlaying || musicMuted) {
+          musicMuted = false;
+          musicPlaying = true;
+          playToken++;
+          clearTimeout(musicTimer);
+          ensureAudio();
+          scheduleLoop(playToken);
+          speakGreeting(activeData?.n);
+        } else {
+          musicMuted = true;
+          playToken++;
+          clearTimeout(musicTimer);
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          duckMusic(false);
+        }
+        updateAudioUi();
+      });
+
+      /* ---------- Fireworks, Confetti & Stardust Canvas ---------- */
+      const canvas = $("fxCanvas");
+      const c2d = canvas.getContext("2d");
+      let cw = 0, ch = 0;
+      const particles = [];
+      const stars = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        canvas.width = cw * dpr;
+        canvas.height = ch * dpr;
+        c2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (stars.length === 0) {
+          for (let i = 0; i < 48; i++) {
+            stars.push({
+              x: Math.random() * cw,
+              y: Math.random() * ch,
+              r: Math.random() * 1.8 + 0.5,
+              a: Math.random() * 0.75 + 0.15,
+              sp: Math.random() * 0.02 + 0.008
+            });
+          }
+        }
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      const COLORS = ["#ffe066", "#f5c85b", "#ff5c8a", "#ffffff", "#a855f7", "#38bdf8", "#fb7185"];
+
+      function launchBurst(x, y, count = 65, isConfetti = false) {
+        if (particles.length > 360) particles.splice(0, count);
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (isConfetti ? 2.2 : 1.5) + Math.random() * (isConfetti ? 6.5 : 5.4);
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (isConfetti ? 2.4 : 0.8),
+            size: isConfetti ? Math.random() * 6 + 3 : Math.random() * 3 + 1.4,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            alpha: 1,
+            decay: isConfetti ? 0.0085 + Math.random() * 0.007 : 0.015 + Math.random() * 0.015,
+            g: isConfetti ? 0.13 : 0.055,
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.2,
+            conf: isConfetti
+          });
+        }
+      }
+
+      function tickCanvas() {
+        c2d.clearRect(0, 0, cw, ch);
+
+        for (const s of stars) {
+          s.a += s.sp;
+          const alpha = 0.2 + Math.abs(Math.sin(s.a)) * 0.65;
+          c2d.fillStyle = `rgba(255, 241, 184, ${alpha.toFixed(2)})`;
+          c2d.beginPath();
+          c2d.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          c2d.fill();
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.g;
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+          p.rot += p.vr;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          c2d.save();
+          c2d.globalAlpha = Math.max(0, p.alpha);
+          c2d.translate(p.x, p.y);
+          c2d.fillStyle = p.color;
+          if (p.conf) {
+            c2d.rotate(p.rot);
+            c2d.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          } else {
+            c2d.beginPath();
+            c2d.arc(0, 0, p.size, 0, Math.PI * 2);
+            c2d.fill();
+          }
+          c2d.restore();
+        }
+        requestAnimationFrame(tickCanvas);
+      }
+      tickCanvas();
+
+      /* Tap-anywhere fireworks on unlocked card */
+      $("viewCard").addEventListener("click", (e) => {
+        if (e.target.closest("button") || e.target.closest(".candle")) return;
+        launchBurst(e.clientX, e.clientY, 34, false);
+      });
+
+      /* ---------- Creator Interactions ---------- */
+      $("btnRandMsg").addEventListener("click", () => {
+        wishIdx = (wishIdx + 1) % WISHES.length;
+        $("inMsg").value = WISHES[wishIdx];
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".photo-pane").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          photoMode = btn.dataset.mode;
+          if (photoMode === "upload") $("paneUpload").classList.add("active");
+          if (photoMode === "url") $("paneUrl").classList.add("active");
+          if (photoMode === "none") $("paneNone").classList.add("active");
+        });
+      });
+
+      $("inFile").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        $("uploadMeta").textContent = "फोटो छोटी की जा रही है...";
+        try {
+          compressedPhoto = await compressPhoto(file);
+          const thumb = $("uploadThumb");
+          thumb.innerHTML = "";
+          const im = document.createElement("img");
+          im.src = compressedPhoto;
+          im.style.width = "100%";
+          im.style.height = "100%";
+          im.style.borderRadius = "50%";
+          im.style.objectFit = "cover";
+          thumb.appendChild(im);
+          $("uploadTitle").textContent = "फोटो सेट हो गई ✅";
+          $("uploadMeta").textContent = `कंप्रेस्ड साइज़: ~${Math.round(compressedPhoto.length / 1024 * 10) / 10} KB`;
+          showToast("फोटो ऑटो-कंप्रेस हो गई ✨");
+        } catch (err) {
+          compressedPhoto = "";
+          $("uploadMeta").textContent = err.message || "दूसरी फोटो चुनें";
+          showToast("फोटो लोड नहीं हुई");
+        }
+      });
+
+      $("btnGenerate").addEventListener("click", async () => {
+        const name = $("inName").value.trim();
+        const dob = $("inDob").value.trim();
+        const sender = $("inSender").value.trim() || "ADITYA GUPTA";
+        const msg = $("inMsg").value.trim() || WISHES[0];
+
+        if (!name) {
+          showToast("कृपया नाम लिखें");
+          $("inName").focus();
+          return;
+        }
+        if (!dob) {
+          showToast("कृपया जन्मतिथि (DOB) चुनें");
+          $("inDob").focus();
+          return;
+        }
+
+        const payload = { n: name, d: dob, s: sender, m: msg };
+        if (photoMode === "upload" && compressedPhoto) {
+          payload.p = compressedPhoto;
+        } else if (photoMode === "url") {
+          const u = $("inPhotoUrl").value.trim();
+          if (u && !/^https?:\/\//i.test(u)) {
+            showToast("कृपया सही https:// इमेज लिंक डालें");
+            return;
+          }
+          if (u) payload.u = u;
+        }
+
+        const btn = $("btnGenerate");
+        btn.disabled = true;
+        btn.textContent = "लिंक तैयार हो रहा है...";
+        try {
+          const hash = await encodePayload(payload);
+          const base = location.origin === "null"
+            ? location.href.split("#")[0]
+            : location.origin + location.pathname + location.search;
+          currentShareUrl = base + hash;
+          activeData = payload;
+
+          $("shareLinkPreview").value = currentShareUrl;
+          const len = currentShareUrl.length;
+          const stats = $("linkStats");
+          if (len <= 600) {
+            stats.className = "stats-pill";
+            stats.textContent = `लिंक साइज़: ${len} अक्षर • अल्ट्रा-फास्ट ⚡`;
+          } else if (len <= 3400) {
+            stats.className = "stats-pill";
+            stats.textContent = `लिंक साइज़: ${len} अक्षर • WhatsApp रेडी ✅`;
+          } else {
+            stats.className = "stats-pill warn";
+            stats.textContent = `लिंक बड़ा है (${len} अक्षर) — छोटा लिंक चाहिए तो 'फोटो लिंक' या 'बिना फोटो' चुनें`;
+          }
+
+          $("shareBox").classList.add("show");
+          $("shareBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          showToast("सरप्राइज़ लिंक तैयार है ✨");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "✨ सरप्राइज़ लिंक तैयार करें";
+        }
+      });
+
+      function copyLink() {
+        if (!currentShareUrl) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentShareUrl)
+            .then(() => showToast("लिंक कॉपी हो गया ✅"))
+            .catch(() => fallbackCopy());
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      function fallbackCopy() {
+        const inp = $("shareLinkPreview");
+        inp.select();
+        inp.setSelectionRange(0, inp.value.length);
+        try {
+          document.execCommand("copy");
+          showToast("लिंक कॉपी हो गया ✅");
+        } catch (_) {
+          showToast("लिंक सेलेक्ट करके कॉपी करें");
+        }
+      }
+
+      $("btnCopy").addEventListener("click", copyLink);
+
+      $("btnWhatsapp").addEventListener("click", async () => {
+        if (!currentShareUrl || !activeData) return;
+        const shareText = `🎉 *${activeData.n}*, आपके लिए एक ख़ास बर्थडे सरप्राइज़ है! ✨\nअपना जन्मदिन (DOB) डालकर अनलॉक करें 🎁\n\n${currentShareUrl}`;
+
+        // If very long embedded photo link, try native share sheet first for reliability
+        if (currentShareUrl.length > 3600 && navigator.share) {
+          try {
+            await navigator.share({ title: "Birthday Surprise 🎁", text: shareText });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+
+        const encoded = encodeURIComponent(shareText);
+        let appOpened = false;
+        const onHide = () => { appOpened = true; };
+        document.addEventListener("visibilitychange", onHide, { once: true });
+
+        // Open WhatsApp app directly
+        window.location.href = `whatsapp://send?text=${encoded}`;
+
+        setTimeout(() => {
+          document.removeEventListener("visibilitychange", onHide);
+          if (!appOpened && document.visibilityState === "visible") {
+            window.open(`https://api.whatsapp.com/send?text=${encoded}`, "_blank", "noopener");
+          }
+        }, 1250);
+      });
+
+      $("btnPreview").addEventListener("click", () => {
+        if (!activeData) return;
+        openVault(activeData);
+      });
+
+      /* ---------- Vault -> Gift -> Reveal Flow ---------- */
+      function openVault(data) {
+        activeData = data;
+        stopAllAudio();
+        clearInterval(ambientTimer);
+        $("vaultDob").value = "";
+        $("vaultError").textContent = "";
+        giftOpened = false;
+        $("giftWrap").classList.remove("opening");
+        showView("viewVault");
+      }
+
+      $("btnUnlock").addEventListener("click", () => {
+        const entered = $("vaultDob").value.trim();
+        if (!entered) {
+          $("vaultError").textContent = "कृपया अपनी जन्मतिथि चुनें";
+          triggerShake();
+          return;
+        }
+        if (activeData && activeData.d && entered !== activeData.d) {
+          $("vaultError").textContent = "यह तारीख़ मैच नहीं हुई, दोबारा कोशिश करें";
+          triggerShake();
+          return;
+        }
+        $("vaultError").textContent = "";
+        ensureAudio(); // Warm up audio context early
+        showView("viewGift");
+        launchBurst(cw / 2, ch * 0.42, 42, false);
+      });
+
+      function triggerShake() {
+        const card = $("vaultCard");
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+      }
+
+      function handleOpenGift() {
+        if (giftOpened || !activeData) return;
+        giftOpened = true;
+        $("giftWrap").classList.add("opening");
+        startCelebrationAudio(activeData.n);
+
+        // Dramatic burst sequence
+        launchBurst(cw * 0.5, ch * 0.44, 95, true);
+        setTimeout(() => launchBurst(cw * 0.25, ch * 0.34, 55, false), 220);
+        setTimeout(() => launchBurst(cw * 0.75, ch * 0.34, 55, false), 400);
+
+        setTimeout(() => {
+          renderCard(activeData);
+          showView("viewCard");
+          clearInterval(ambientTimer);
+          ambientTimer = setInterval(() => {
+            if (!$("viewCard").classList.contains("active")) return;
+            const x = cw * (0.18 + Math.random() * 0.64);
+            const y = ch * (0.14 + Math.random() * 0.3);
+            launchBurst(x, y, 42, Math.random() < 0.35);
+          }, 2700);
+        }, 780);
+      }
+
+      $("giftWrap").addEventListener("click", handleOpenGift);
+      $("giftWrap").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") handleOpenGift();
+      });
+
+      function renderCard(data) {
+        const imgSrc = data.u || data.p || "";
+        const showcase = $("photoShowcase");
+        const cake = $("cakeHero");
+        if (imgSrc) {
+          const img = $("cardImg");
+          img.onload = () => {
+            showcase.classList.add("show");
+            cake.classList.remove("show");
+          };
+          img.onerror = () => {
+            showcase.classList.remove("show");
+            cake.classList.add("show");
+          };
+          img.src = imgSrc;
+          showcase.classList.add("show");
+          cake.classList.remove("show");
+        } else {
+          showcase.classList.remove("show");
+          cake.classList.add("show");
+        }
+
+        $("cardName").textContent = data.n || "Friend";
+        $("cardDate").textContent = formatDobPretty(data.d);
+        $("cardSender").textContent = `— With love, ${data.s || "ADITYA GUPTA"}`;
+
+        // Reset interactive candles
+        blownCount = 0;
+        document.querySelectorAll(".candle").forEach(c => c.classList.remove("blown"));
+        $("wishLabel").textContent = "विश माँगें और कैंडल पर टैप करके बुझाएँ ✨";
+
+        // Smooth typewriter reveal
+        clearInterval(typeTimer);
+        const target = $("cardMsg");
+        target.textContent = "";
+        const chars = Array.from(data.m || WISHES[0]);
+        let idx = 0;
+        typeTimer = setInterval(() => {
+          target.textContent += chars[idx++];
+          if (idx >= chars.length) clearInterval(typeTimer);
+        }, 24);
+      }
+
+      /* ---------- Interactive Candles ---------- */
+      document.querySelectorAll(".candle").forEach(candle => {
+        const blow = () => {
+          if (candle.classList.contains("blown")) {
+            if (blownCount === 3) {
+              blownCount = 0;
+              document.querySelectorAll(".candle").forEach(c => c.classList.remove("blown"));
+              $("wishLabel").textContent = "विश माँगें और कैंडल पर टैप करके बुझाएँ ✨";
+            }
+            return;
+          }
+          candle.classList.add("blown");
+          blownCount++;
+          const rect = candle.getBoundingClientRect();
+          launchBurst(rect.left + rect.width / 2, rect.top, 26, false);
+
+          if (blownCount === 3) {
+            $("wishLabel").textContent = "आपकी हर दुआ पूरी हो! ✨ (दोबारा जलाने के लिए टैप करें)";
+            launchBurst(cw * 0.5, ch * 0.35, 110, true);
+            launchBurst(cw * 0.25, ch * 0.25, 50, false);
+            launchBurst(cw * 0.75, ch * 0.25, 50, false);
+            showToast("Happy Birthday! हर सपना पूरा हो ✨");
+            speakGreeting(activeData?.n);
+          }
+        };
+        candle.addEventListener("click", blow);
+        candle.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") blow();
+        });
+      });
+
+      /* ---------- Tiny Footer: Create Your Own ---------- */
+      $("btnCreateOwn").addEventListener("click", () => {
+        stopAllAudio();
+        clearInterval(ambientTimer);
+        clearInterval(typeTimer);
+        try {
+          history.replaceState(null, "", location.pathname + location.search);
+        } catch (_) {
+          location.hash = "";
+        }
+        showView("viewCreator");
+      });
+
+      /* ---------- Initial Route Check ---------- */
+      (async () => {
+        const decoded = await decodeHash(location.hash);
+        if (decoded && (decoded.n || decoded.d)) {
+          openVault(decoded);
+        } else {
+          showView("viewCreator");
+        }
+      })();
+    })();
   </script>
 </body>
 </html>
