@@ -2,529 +2,412 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Premium Birthday Surprise</title>
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <!-- html2canvas for Direct Image Download -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <!-- Canvas Confetti for Celebration -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Surprise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Poppins', sans-serif;
-      background: radial-gradient(circle at top, #2d1b69, #0f0728);
-      color: #fff;
+      background: radial-gradient(circle at top, #fff1f5, #ffe4ec 55%, #ffd6e5);
+      color: #2d1b24;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 15px;
-      overflow-x: hidden;
+      padding: 16px;
     }
-
     .container {
       width: 100%;
-      max-width: 440px;
-      background: rgba(25, 14, 58, 0.92);
-      border: 2px solid #f5c542;
+      max-width: 520px;
+      background: #ffffff;
       border-radius: 22px;
       padding: 22px;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(245, 197, 66, 0.25);
+      box-shadow: 0 15px 40px rgba(190, 24, 93, 0.14);
     }
-
-    .title {
-      font-family: 'Great Vibes', cursive;
-      font-size: 46px;
-      color: #ffd700;
-      text-align: center;
-      text-shadow: 0 3px 12px rgba(255, 215, 0, 0.45);
-      line-height: 1.1;
-    }
-
-    .subtitle {
-      text-align: center;
-      font-size: 12px;
-      color: #f8e3a3;
-      margin-bottom: 18px;
-      letter-spacing: 0.4px;
-    }
-
-    .form-group { margin-bottom: 14px; }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: #ffdb58;
-      margin-bottom: 6px;
-    }
-
-    input[type="text"], input[type="date"], textarea {
+    h1 { font-size: 1.5rem; margin-bottom: 6px; color: #be185d; }
+    p.sub { font-size: 0.9rem; color: #6b4c5b; margin-bottom: 16px; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+    input, textarea {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 12px;
+      border: 1.5px solid #f3c6d6;
       border-radius: 12px;
-      border: 1.5px solid #9d4edd;
-      background: #140a30;
-      color: #fff;
-      font-size: 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
       outline: none;
-      transition: 0.3s;
     }
-
-    input:focus, textarea:focus {
-      border-color: #ffd700;
-      box-shadow: 0 0 8px rgba(255, 215, 0, 0.35);
-    }
-
-    textarea { resize: vertical; min-height: 75px; }
-
-    .upload-btn {
-      display: block;
+    input:focus, textarea:focus { border-color: #db2777; }
+    textarea { min-height: 92px; resize: vertical; }
+    button {
       width: 100%;
-      text-align: center;
-      padding: 12px;
-      background: linear-gradient(135deg, #f5c542, #e09f1f);
-      color: #1b0d42;
-      font-weight: 700;
-      font-size: 14px;
-      border-radius: 12px;
-      cursor: pointer;
+      padding: 12px 16px;
       border: none;
-      transition: 0.2s;
-    }
-    .upload-btn:active { transform: scale(0.97); }
-    input[type="file"] { display: none; }
-
-    .photo-count {
-      font-size: 12px;
-      color: #7df9ff;
-      text-align: center;
-      margin-top: 6px;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 14px;
-      margin-top: 10px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #ffd700, #ff9900);
-      color: #1a0b3b;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(255, 193, 7, 0.35);
-      transition: 0.2s;
-    }
-    .btn-primary:active { transform: scale(0.97); }
-
-    .btn-secondary {
-      width: 100%;
-      padding: 12px;
-      margin-top: 10px;
-      border: 1.5px solid #ffd700;
       border-radius: 12px;
-      background: rgba(255, 215, 0, 0.1);
-      color: #ffd700;
-      font-size: 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
+      transition: transform 0.12s ease, opacity 0.2s ease;
     }
-    .btn-secondary:active { transform: scale(0.97); }
-
-    .btn-dark {
-      width: 100%;
-      padding: 12px;
-      margin-top: 10px;
-      border: 1px solid #6a5acd;
-      border-radius: 12px;
-      background: #1a1040;
-      color: #d8c8ff;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: #db2777; color: #fff; }
+    .btn-secondary { background: #fce7f3; color: #9d174d; margin-top: 10px; }
+    .btn-dark { background: #1f2937; color: #fff; margin-top: 10px; }
+    .hidden { display: none; }
+    .status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      background: #fdf2f8;
+      color: #9d174d;
+      word-break: break-word;
     }
-
-    .hidden { display: none !important; }
-
-    /* Lock Screen */
-    .lock-box {
-      text-align: center;
-      padding: 15px 5px;
-    }
-    .lock-icon {
-      font-size: 58px;
-      margin-bottom: 10px;
-      animation: pulse 1.8s infinite;
-    }
-    .error-msg {
-      color: #ff6b6b;
-      font-size: 13px;
-      margin-top: 8px;
-      min-height: 18px;
-    }
-
-    /* Gift Screen */
+    .error { background: #fef2f2; color: #b91c1c; }
     .gift-box {
       text-align: center;
-      padding: 25px 10px;
-      cursor: pointer;
-    }
-    .gift-emoji {
-      font-size: 95px;
-      display: inline-block;
-      animation: bounce 1.3s infinite;
-      filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.7));
-    }
-
-    /* Final Banner Card */
-    #captureArea {
-      background: linear-gradient(160deg, #1b0b42 0%, #311263 55%, #12062e 100%);
-      border: 2.5px solid #ffd700;
+      padding: 28px 16px;
       border-radius: 18px;
-      padding: 20px 16px;
-      text-align: center;
-      position: relative;
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      cursor: pointer;
+      margin: 14px 0;
+      border: 2px dashed #f472b6;
+    }
+    .gift-emoji { font-size: 4rem; line-height: 1; margin-bottom: 10px; }
+    .slide-card {
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: inset 0 0 25px rgba(255, 215, 0, 0.15);
+      background: #fff7fa;
+      border: 1px solid #fbcfe8;
+      margin: 14px 0;
     }
-
-    .badge {
-      display: inline-block;
-      background: linear-gradient(90deg, #f5c542, #ffd700);
-      color: #1b0b42;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 14px;
-      letter-spacing: 0.6px;
-    }
-
-    .main-photo-wrap {
-      width: 145px;
-      height: 145px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      border: 3.5px solid #ffd700;
-      padding: 4px;
-      box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
-      background: #140830;
-    }
-    .main-photo {
+    .slide-card img {
       width: 100%;
-      height: 100%;
-      border-radius: 50%;
+      max-height: 320px;
       object-fit: cover;
       display: block;
     }
-
-    .banner-name {
-      font-size: 26px;
-      font-weight: 700;
-      color: #ffffff;
-      margin: 4px 0;
+    .slide-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: #831843;
     }
-    .banner-dob {
-      font-size: 13px;
-      color: #ffd700;
-      margin-bottom: 12px;
-      font-weight: 600;
+    .banner-capture {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #be185d, #ec4899);
+      color: #fff;
+      text-align: center;
     }
-    .banner-msg {
-      font-size: 14px;
-      color: #f3e8ff;
-      font-style: italic;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 12px;
-      border-radius: 12px;
-      border-left: 3px solid #ffd700;
-      margin-bottom: 14px;
-      line-height: 1.5;
+    .banner-capture h2 { font-size: 1.35rem; margin-bottom: 6px; }
+    .banner-capture p { font-size: 0.92rem; opacity: 0.96; }
+    .banner-from { margin-top: 10px; font-size: 0.82rem; font-weight: 600; }
+    .share-box {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
     }
-    .banner-from {
-      font-size: 14px;
-      color: #ffcc33;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    /* Multiple Memories Gallery */
-    .memories-title {
-      font-size: 13px;
-      color: #ffd700;
-      margin: 14px 0 8px;
-      font-weight: 600;
-      border-top: 1px solid rgba(255, 215, 0, 0.3);
-      padding-top: 10px;
-    }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .gallery-grid img {
-      width: 100%;
-      height: 75px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1.5px solid #ffd700;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-14px); }
-    }
+    .share-box input { flex: 1; }
+    .share-box button { width: auto; padding: 0 14px; }
   </style>
 </head>
 <body>
-
   <div class="container">
     
-    <!-- STEP 1: SETUP FORM -->
-    <div id="setupScreen">
-      <div class="title">Happy Birthday</div>
-      <div class="subtitle">प्रीमियम पासवर्ड लॉक बर्थडे सरप्राइज और गैलरी ✨</div>
+    <section id="senderView">
+      <h1>Birthday Surprise Maker</h1>
+      <p class="sub">डिटेल्स भरें और DOB लॉक के साथ शेयर करने वाला लिंक बनाएं।</p>
 
-      <div class="form-group">
-        <label>👑 जिनका जन्मदिन है (नाम)</label>
-        <input type="text" id="nameInput" placeholder="उदाहरण: राहुल कुमार" />
+      <div class="field">
+        <label for="senderName">Receiver का नाम</label>
+        <input id="senderName" type="text" placeholder="जैसे: रिया" required />
       </div>
 
-      <div class="form-group">
-        <label>🔐 जन्मतिथि / पासवर्ड (Date of Birth)</label>
-        <input type="date" id="dobInput" />
+      <div class="field">
+        <label for="senderDob">Unlock DOB (Password)</label>
+        <input id="senderDob" type="date" required />
       </div>
 
-      <div class="form-group">
-        <label>📸 फोटो चुनें (एक या कितनी भी फोटो चुनें)</label>
-        <label for="photosInput" class="upload-btn">गैलरी से फोटो चुनें (Multiple)</label>
-        <input type="file" id="photosInput" accept="image/*" multiple />
-        <div id="photoCountText" class="photo-count">कोई फोटो नहीं चुनी गई (वैकल्पिक)</div>
+      <div class="field">
+        <label for="senderMsg">Birthday Message</label>
+        <textarea id="senderMsg" placeholder="दिल से एक प्यारा सा मैसेज लिखें..." required></textarea>
       </div>
 
-      <div class="form-group">
-        <label>💌 प्यारा सा मैसेज लिखें</label>
-        <textarea id="msgInput" placeholder="भगवान करे आपका आने वाला साल खुशियों और कामयाबी से भरा हो। जन्मदिन की ढेरों शुभकामनाएं! 🎉">भगवान करे आपका आने वाला साल खुशियों और कामयाबी से भरा हो। जन्मदिन की ढेरों शुभकामनाएं! 🎉</textarea>
+      <div class="field">
+        <label for="senderFrom">आपका नाम (From)</label>
+        <input id="senderFrom" type="text" placeholder="जैसे: आदित्य" required />
       </div>
 
-      <div class="form-group">
-        <label>🎁 आपकी तरफ से (From)</label>
-        <input type="text" id="fromInput" placeholder="उदाहरण: आदित्य कुमार" />
+      <div class="field">
+        <label for="senderPhotos">यादें (Photos - वैकल्पिक)</label>
+        <input id="senderPhotos" type="file" accept="image/*" multiple />
       </div>
 
-      <button class="btn-primary" onclick="createSurprise()">🔒 सरप्राइज लॉक करें और तैयार करें</button>
-    </div>
+      <button id="createBtn" class="btn-primary" type="button" onclick="generateSurpriseLink()">
+        Surprise Link बनाएं
+      </button>
 
-    <!-- STEP 2: PASSWORD LOCK SCREEN -->
-    <div id="lockScreen" class="hidden lock-box">
-      <div class="lock-icon">🔐</div>
-      <div class="title" style="font-size: 36px;">Secret Surprise</div>
-      <p style="font-size: 13px; color: #e2d9ff; margin: 10px 0 18px;">
-        यह खास बर्थडे सरप्राइज लॉक है।<br>खोलने के लिए सही <b>जन्मतिथि (Date of Birth)</b> डालें:
-      </p>
-      <div class="form-group">
-        <input type="date" id="unlockDobInput" />
+      <div id="shareBox" class="share-box hidden">
+        <input id="generatedLink" type="text" readonly />
+        <button type="button" class="btn-secondary" onclick="copyLink()">Copy</button>
       </div>
-      <button class="btn-primary" onclick="verifyPassword()">🔓 सरप्राइज अनलॉक करें</button>
-      <div id="lockError" class="error-msg"></div>
-      <button class="btn-dark" onclick="resetApp()">↩️ वापस एडिट करें</button>
-    </div>
 
-    <!-- STEP 3: GIFT BOX ANIMATION SCREEN -->
-    <div id="giftScreen" class="hidden gift-box" onclick="openGift()">
-      <div class="gift-emoji">🎁</div>
-      <div class="title" style="font-size: 34px; margin-top: 12px;">Tap to Open!</div>
-      <p style="font-size: 14px; color: #ffdb58; margin-top: 8px;">अपना बर्थडे गिफ्ट खोलने के लिए इस बॉक्स पर टैप करें ✨</p>
-    </div>
+      <div id="senderStatus" class="status hidden"></div>
+    </section>
 
-    <!-- STEP 4: FINAL BANNER & MEMORIES -->
-    <div id="bannerScreen" class="hidden">
-      <div id="captureArea">
-        <div class="badge">👑 SPECIAL BIRTHDAY BANNER</div>
-        
-        <div class="main-photo-wrap" id="mainPhotoWrap">
-          <img id="mainBannerImg" class="main-photo" src="" alt="Birthday Photo" />
+    
+    <section id="receiverView" class="hidden">
+      <h1>Surprise Locked</h1>
+      <p class="sub">सरप्राइज़ खोलने के लिए सही जन्मतिथि (DOB) डालें।</p>
+
+      <div id="lockBox">
+        <div class="field">
+          <label for="unlockDob">जन्मतिथि (DOB)</label>
+          <input id="unlockDob" type="date" />
         </div>
+        <button class="btn-primary" type="button" onclick="unlockSurprise()">Unlock Surprise</button>
+        <div id="lockStatus" class="status hidden"></div>
+      </div>
 
-        <div class="title" style="font-size: 42px; margin-bottom: 4px;">Happy Birthday</div>
-        <div id="displayName" class="banner-name"></div>
-        <div id="displayDob" class="banner-dob"></div>
-        <div id="displayMsg" class="banner-msg"></div>
-        <div id="displayFrom" class="banner-from"></div>
-
-        <!-- Extra Photos Gallery -->
-        <div id="gallerySection" class="hidden">
-          <div class="memories-title">✨ प्यारी यादें (Memories Gallery) ✨</div>
-          <div id="galleryGrid" class="gallery-grid"></div>
+      <div id="giftStage" class="hidden">
+        <div class="gift-box" onclick="openGiftBox()">
+          <div class="gift-emoji">🎁</div>
+          <div style="font-weight:700; color:#9d174d;">Gift Box खोलने के लिए टैप करें</div>
         </div>
       </div>
 
-      <!-- Action Buttons -->
-      <button class="btn-primary" onclick="downloadBanner()">💾 बैनर डाउनलोड करें (Save Image)</button>
-      <button class="btn-secondary" onclick="fireConfetti()">🎉 फिर से सेलिब्रेट करें</button>
-      <button class="btn-dark" onclick="resetApp()">➕ नया बैनर बनाएं</button>
-    </div>
+      <div id="surpriseStage" class="hidden">
+        <div id="slideshowBox" class="slide-card hidden">
+          <img id="slideImg" src="" alt="Memory photo" />
+          <div class="slide-meta">
+            <span id="slideCounter">1 / 1</span>
+            <button type="button" class="btn-secondary" style="width:auto; margin:0; padding:6px 12px;" onclick="nextSlide()">
+              अगली फोटो
+            </button>
+          </div>
+        </div>
 
+        <div id="bannerCapture" class="banner-capture">
+          <h2 id="displayName"></h2>
+          <p id="displayMsg"></p>
+          <div id="displayFrom" class="banner-from"></div>
+        </div>
+
+        <button class="btn-dark" type="button" onclick="downloadBanner()">
+          Banner डाउनलोड करें
+        </button>
+      </div>
+    </section>
   </div>
 
-  <script>
-    let savedData = {
-      name: "",
-      dob: "",
-      msg: "",
-      from: "",
-      photos: []
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDoc,
+      doc,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+    // 1) अपना Firebase Web App config यहाँ डालें
+    const firebaseConfig = {
+      apiKey: 'YOUR_API_KEY',
+      authDomain: 'YOUR_AUTH_DOMAIN',
+      projectId: 'YOUR_PROJECT_ID',
+      storageBucket: 'YOUR_STORAGE_BUCKET',
+      appId: 'YOUR_APP_ID'
     };
 
-    // Handle Multiple Photo Selection
-    document.getElementById('photosInput').addEventListener('change', function(event) {
-      const files = Array.from(event.target.files);
-      savedData.photos = [];
-      const countText = document.getElementById('photoCountText');
-      
-      if (files.length === 0) {
-        countText.innerText = "कोई फोटो नहीं चुनी गई";
-        return;
-      }
+    // 2) Cloudinary unsigned upload डिटेल्स यहाँ डालें
+    const CLOUDINARY_CLOUD_NAME = 'YOUR_CLOUD_NAME';
+    const CLOUDINARY_UPLOAD_PRESET = 'YOUR_UNSIGNED_PRESET';
 
-      countText.innerText = `✅ कुल ${files.length} फोटो चुनी गईं!`;
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          savedData.photos.push(e.target.result);
-        };
-        reader.readAsDataURL(file);
-      });
-    });
+    let loadedSurprise = null;
+    let slideIndex = 0;
 
-    // Step 1 -> Step 2 (Lock)
-    function createSurprise() {
-      const name = document.getElementById('nameInput').value.trim();
-      const dob = document.getElementById('dobInput').value;
-      const msg = document.getElementById('msgInput').value.trim();
-      const from = document.getElementById('fromInput').value.trim();
+    const params = new URLSearchParams(window.location.search);
+    const docId = params.get('id');
 
-      if (!name) {
-        alert("कृपया नाम दर्ज करें!");
-        return;
-      }
-      if (!dob) {
-        alert("कृपया पासवर्ड के लिए जन्मतिथि (Date of Birth) चुनें!");
-        return;
-      }
-
-      savedData.name = name;
-      savedData.dob = dob;
-      savedData.msg = msg || "जन्मदिन की ढेरों शुभकामनाएं! 🎉";
-      savedData.from = from || "एक खास दोस्त";
-
-      document.getElementById('unlockDobInput').value = "";
-      document.getElementById('lockError').innerText = "";
-
-      switchScreen('lockScreen');
+    if (docId) {
+      document.getElementById('senderView').classList.add('hidden');
+      document.getElementById('receiverView').classList.remove('hidden');
+      loadSurpriseMeta(docId);
     }
 
-    // Step 2 -> Step 3 (Verify DOB Password)
-    function verifyPassword() {
-      const enteredDob = document.getElementById('unlockDobInput').value;
-      const err = document.getElementById('lockError');
-
-      if (!enteredDob) {
-        err.innerText = "कृपया जन्मतिथि चुनें!";
-        return;
-      }
-
-      if (enteredDob === savedData.dob) {
-        err.innerText = "";
-        switchScreen('giftScreen');
-      } else {
-        err.innerText = "❌ गलत जन्मतिथि! कृपया फिर से कोशिश करें।";
-      }
+    function setStatus(elId, msg, isError = false) {
+      const el = document.getElementById(elId);
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.toggle('error', isError);
     }
 
-    // Step 3 -> Step 4 (Open Gift & Show Banner)
-    function openGift() {
-      document.getElementById('displayName').innerText = savedData.name;
-      document.getElementById('displayDob').innerText = `📅 जन्मतिथि: ${savedData.dob}`;
-      document.getElementById('displayMsg').innerText = `"${savedData.msg}"`;
-      document.getElementById('displayFrom').innerText = `🎁 शुभकामनाओं सहित: ${savedData.from}`;
+    async function uploadPhotosToCloudinary(files) {
+      if (!files || files.length === 0) return [];
+      if (
+        CLOUDINARY_CLOUD_NAME === 'YOUR_CLOUD_NAME' ||
+        CLOUDINARY_UPLOAD_PRESET === 'YOUR_UNSIGNED_PRESET'
+      ) {
+        throw new Error('Cloudinary CLOUD_NAME या UPLOAD_PRESET सेट नहीं है।');
+      }
 
-      const mainWrap = document.getElementById('mainPhotoWrap');
-      const mainImg = document.getElementById('mainBannerImg');
-      const gallerySection = document.getElementById('gallerySection');
-      const galleryGrid = document.getElementById('galleryGrid');
-      galleryGrid.innerHTML = "";
+      const urls = [];
+      for (const file of files) {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
 
-      if (savedData.photos.length > 0) {
-        mainWrap.classList.remove('hidden');
-        mainImg.src = savedData.photos[0];
-
-        if (savedData.photos.length > 1) {
-          gallerySection.classList.remove('hidden');
-          savedData.photos.slice(1).forEach(src => {
-            const img = document.createElement('img');
-            img.src = src;
-            galleryGrid.appendChild(img);
-          });
-        } else {
-          gallerySection.classList.add('hidden');
+        const res = await fetch(
+          `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+          { method: 'POST', body: formData }
+        );
+        if (!res.ok) {
+          throw new Error(`फ़ोटो अपलोड फेल हुई (${res.status})`);
         }
-      } else {
-        mainWrap.classList.add('hidden');
-        gallerySection.classList.add('hidden');
+        const data = await res.json();
+        if (data.secure_url) urls.push(data.secure_url);
+      }
+      return urls;
+    }
+
+    window.generateSurpriseLink = async function () {
+      const name = document.getElementById('senderName').value.trim();
+      const dob = document.getElementById('senderDob').value.trim();
+      const msg = document.getElementById('senderMsg').value.trim();
+      const from = document.getElementById('senderFrom').value.trim();
+      const files = document.getElementById('senderPhotos').files;
+      const btn = document.getElementById('createBtn');
+
+      if (!name || !dob || !msg || !from) {
+        setStatus('senderStatus', 'कृपया नाम, DOB, मैसेज और अपना नाम भरें।', true);
+        return;
       }
 
-      switchScreen('bannerScreen');
-      fireConfetti();
+      btn.disabled = true;
+      try {
+        setStatus('senderStatus', 'फ़ोटो अपलोड हो रही हैं...');
+        const photoUrls = await uploadPhotosToCloudinary(files);
+
+        setStatus('senderStatus', 'Firestore में सेव हो रहा है...');
+        const docRef = await addDoc(collection(db, 'surprises'), {
+          name,
+          dob,
+          msg,
+          from,
+          photoUrls,
+          createdAt: serverTimestamp()
+        });
+
+        const baseUrl = `${window.location.origin}${window.location.pathname}`;
+        const shareUrl = `${baseUrl}?id=${encodeURIComponent(docRef.id)}`;
+        document.getElementById('generatedLink').value = shareUrl;
+        document.getElementById('shareBox').classList.remove('hidden');
+        setStatus('senderStatus', 'लिंक तैयार है! इसे कॉपी करके शेयर करें।');
+      } catch (err) {
+        setStatus('senderStatus', `एरर: ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.copyLink = async function () {
+      const input = document.getElementById('generatedLink');
+      try {
+        await navigator.clipboard.writeText(input.value);
+        setStatus('senderStatus', 'लिंक कॉपी हो गया।');
+      } catch {
+        input.select();
+        document.execCommand('copy');
+        setStatus('senderStatus', 'लिंक कॉपी हो गया।');
+      }
+    };
+
+    async function loadSurpriseMeta(id) {
+      try {
+        const snap = await getDoc(doc(db, 'surprises', id));
+        if (!snap.exists()) {
+          setStatus('lockStatus', 'यह सरप्राइज़ लिंक नहीं मिला या हटा दिया गया है।', true);
+          return;
+        }
+        // डेटा मेमोरी में रखते हैं, लेकिन DOB मैच होने तक DOM में रेंडर नहीं करते
+        loadedSurprise = snap.data();
+      } catch (err) {
+        setStatus('lockStatus', `लोड करने में एरर: ${err.message}`, true);
+      }
     }
 
-    // Celebration Confetti
-    function fireConfetti() {
-      confetti({
-        particleCount: 120,
-        spread: 80,
-        origin: { y: 0.6 },
-        colors: ['#ffd700', '#ff4d6d', '#7df9ff', '#ffffff', '#9d4edd']
-      });
+    window.unlockSurprise = function () {
+      const enteredDob = document.getElementById('unlockDob').value.trim();
+      if (!loadedSurprise) {
+        setStatus('lockStatus', 'डेटा अभी लोड नहीं हुआ है या ID गलत है।', true);
+        return;
+      }
+      if (!enteredDob || enteredDob !== loadedSurprise.dob) {
+        setStatus('lockStatus', 'DOB मैच नहीं हुई। सही जन्मतिथि डालें।', true);
+        return;
+      }
+
+      document.getElementById('lockBox').classList.add('hidden');
+      document.getElementById('giftStage').classList.remove('hidden');
+    };
+
+    window.openGiftBox = function () {
+      document.getElementById('giftStage').classList.add('hidden');
+      document.getElementById('surpriseStage').classList.remove('hidden');
+
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+      }
+
+      document.getElementById('displayName').textContent = `Happy Birthday, ${loadedSurprise.name}!`;
+      document.getElementById('displayMsg').textContent = loadedSurprise.msg;
+      document.getElementById('displayFrom').textContent = `— ${loadedSurprise.from}`;
+
+      const photos = Array.isArray(loadedSurprise.photoUrls) ? loadedSurprise.photoUrls : [];
+      if (photos.length > 0) {
+        slideIndex = 0;
+        document.getElementById('slideshowBox').classList.remove('hidden');
+        renderSlide(photos);
+      }
+    };
+
+    function renderSlide(photos) {
+      document.getElementById('slideImg').src = photos[slideIndex];
+      document.getElementById('slideCounter').textContent = `${slideIndex + 1} / ${photos.length}`;
     }
 
-    // Direct Download Image Function
-    function downloadBanner() {
-      const area = document.getElementById('captureArea');
-      html2canvas(area, {
-        scale: 3, // High Resolution
-        useCORS: true,
-        backgroundColor: '#1b0b42'
-      }).then(canvas => {
+    window.nextSlide = function () {
+      const photos = loadedSurprise?.photoUrls || [];
+      if (photos.length === 0) return;
+      slideIndex = (slideIndex + 1) % photos.length;
+      renderSlide(photos);
+    };
+
+    window.downloadBanner = async function () {
+      const banner = document.getElementById('bannerCapture');
+      try {
+        const canvas = await html2canvas(banner, { scale: 2, useCORS: true });
         const link = document.createElement('a');
-        link.download = `Birthday-${savedData.name}.png`;
+        link.download = `${(loadedSurprise?.name || 'birthday')}-banner.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
-      });
-    }
-
-    // Helper: Switch visible screen
-    function switchScreen(screenId) {
-      ['setupScreen', 'lockScreen', 'giftScreen', 'bannerScreen'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
-      document.getElementById(screenId).classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Reset to Form
-    function resetApp() {
-      switchScreen('setupScreen');
-    }
+      } catch (err) {
+        alert(`Banner डाउनलोड में एरर: ${err.message}`);
+      }
+    };
   </script>
 </body>
 </html>
