@@ -2,292 +2,813 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Birthday Surprise</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Royal Birthday Surprise — Luxury Wish Maker</title>
+
+  <!-- Premium Fonts: Playfair Display (Luxury), Plus Jakarta Sans (iOS Clean), Noto Sans Devanagari (Hindi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Rock-Solid Lightweight QR Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: radial-gradient(circle at top, #fff1f5, #ffe4ec 55%, #ffd6e5);
-      color: #2d1b24;
+    :root {
+      --bg-deep: #070410;
+      --bg-mid: #130926;
+      --glass-bg: rgba(255, 255, 255, 0.065);
+      --glass-bg-strong: rgba(255, 255, 255, 0.11);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-highlight: rgba(255, 255, 255, 0.28);
+      --gold-1: #fce38a;
+      --gold-2: #e5b84b;
+      --gold-3: #b8841f;
+      --text-main: #ffffff;
+      --text-soft: rgba(255, 255, 255, 0.72);
+      --text-muted: rgba(255, 255, 255, 0.48);
+      --danger: #ff6b81;
+      --success: #4cd964;
+      --radius-xl: 28px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Ambient Liquid Background Orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 10%, #241047 0%, #0d061c 48%, #06030d 100%);
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.48;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, #7c3aed, transparent 70%);
+      top: -90px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #d4a02c, transparent 72%);
+      bottom: -80px;
+      right: -70px;
+      opacity: 0.34;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, #c026d3, transparent 72%);
+      top: 42%;
+      left: 55%;
+      opacity: 0.22;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -24px) scale(1.12); }
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    /* Main Container */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 470px;
+      margin: 0 auto;
+      padding: 22px 16px 48px;
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
-      align-items: center;
-      padding: 16px;
     }
-    .container {
-      width: 100%;
-      max-width: 500px;
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: 0 18px 45px rgba(190, 24, 93, 0.16);
-    }
-    h1 { font-size: 1.5rem; margin-bottom: 6px; color: #be185d; text-align: center; }
-    p.sub { font-size: 0.88rem; color: #6b4c5b; margin-bottom: 18px; text-align: center; }
-    .field { margin-bottom: 13px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: #4a2b38; }
-    input, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1.5px solid #f3c6d6;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      outline: none;
-      background: #fff;
-    }
-    input:focus, textarea:focus { border-color: #db2777; }
-    textarea { min-height: 88px; resize: vertical; }
-    button {
-      width: 100%;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.2s ease;
-    }
-    button:active { transform: scale(0.98); }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(135deg, #db2777, #ec4899); color: #fff; }
-    .btn-secondary { background: #fce7f3; color: #9d174d; margin-top: 8px; }
-    .btn-dark { background: #1f2937; color: #fff; margin-top: 10px; }
-    .hidden { display: none !important; }
-    .status {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      background: #fdf2f8;
-      color: #9d174d;
-      text-align: center;
-      word-break: break-word;
-    }
-    .error { background: #fef2f2; color: #b91c1c; }
 
-    /* Result: Link ऊपर + QR Code नीचे */
-    .result-card {
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: 18px;
-      background: #fff7fa;
-      border: 1.5px solid #fbcfe8;
-      text-align: center;
+    /* iOS Liquid Glass Card */
+    .glass-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.07) 100%);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 26px 20px;
+      box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.05),
+        0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
     }
-    .result-title {
-      font-size: 0.95rem;
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(252, 227, 138, 0.65), transparent);
+      pointer-events: none;
+    }
+
+    /* Typography */
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(252, 227, 138, 0.1);
+      border: 1px solid rgba(252, 227, 138, 0.28);
+      color: var(--gold-1);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
       font-weight: 700;
-      color: #be185d;
-      margin-bottom: 10px;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff8dc 0%, #fce38a 45%, #d49e2a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
     }
-    .share-row {
+
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--text-soft);
+      margin-bottom: 22px;
+    }
+
+    .center { text-align: center; }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
       display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 7px;
     }
-    .share-row input { flex: 1; font-size: 0.82rem; }
-    .share-row button { width: auto; padding: 0 16px; margin-top: 0; }
-    .qr-wrap {
+
+    .field label span.hi {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--gold-1);
+      opacity: 0.85;
+    }
+
+    .glass-input {
+      width: 100%;
+      background: rgba(10, 6, 22, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      color: #ffffff;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+      color-scheme: dark;
+    }
+
+    .glass-input::placeholder {
+      color: rgba(255, 255, 255, 0.36);
+    }
+
+    .glass-input:focus {
+      border-color: rgba(252, 227, 138, 0.72);
+      background: rgba(15, 9, 32, 0.65);
+      box-shadow: 0 0 0 3px rgba(252, 227, 138, 0.14);
+    }
+
+    textarea.glass-input {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    /* Photo Uploader */
+    .upload-box {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      background: #ffffff;
-      border-radius: 14px;
-      border: 1px dashed #f472b6;
-    }
-    #qrcode { margin: 6px auto; display: flex; justify-content: center; }
-    #qrcode img, #qrcode canvas { border-radius: 8px; }
-
-    /* Receiver stages */
-    .gift-box {
-      text-align: center;
-      padding: 32px 16px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      gap: 6px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed rgba(252, 227, 138, 0.38);
+      background: rgba(255, 255, 255, 0.04);
       cursor: pointer;
-      margin: 14px 0;
-      border: 2px dashed #f472b6;
-      animation: pulse 1.6s infinite;
+      transition: all 0.25s;
+      text-align: center;
     }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
+
+    .upload-box:active {
+      transform: scale(0.99);
+      background: rgba(252, 227, 138, 0.08);
     }
-    .gift-emoji { font-size: 4.2rem; line-height: 1; margin-bottom: 10px; }
-    .slide-card {
-      border-radius: 16px;
+
+    .upload-box input {
+      display: none;
+    }
+
+    .upload-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gold-1);
+    }
+
+    .upload-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .preview-grid {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .preview-item {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      border-radius: 14px;
       overflow: hidden;
-      background: #fff7fa;
-      border: 1px solid #fbcfe8;
-      margin: 14px 0;
+      border: 1.5px solid rgba(252, 227, 138, 0.6);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
     }
-    .slide-card img {
+
+    .preview-item img {
       width: 100%;
-      max-height: 300px;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .remove-photo {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.25s ease, opacity 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.975);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fce38a 0%, #e5b84b 52%, #c99223 100%);
+      color: #180c02;
+      box-shadow: 0 10px 28px rgba(229, 184, 75, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(14px);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.26);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    /* Result / Share Section */
+    .result-panel {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      animation: fadeUp 0.4s ease;
+    }
+
+    .link-box {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 6px 6px 6px 12px;
+      margin: 12px 0;
+    }
+
+    .link-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--gold-1);
+      font-size: 12.5px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .link-box button {
+      width: auto;
+      padding: 9px 14px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* QR Code Display with Pure White Quiet Zone */
+    .qr-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 16px 0 12px;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(252, 227, 138, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #qrCanvas {
+      width: 210px;
+      height: 210px;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .qr-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-soft);
+      background: rgba(252, 227, 138, 0.08);
+      border: 1px solid rgba(252, 227, 138, 0.22);
+      border-radius: 12px;
+      padding: 8px 12px;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* Lock Screen */
+    .lock-icon-wrap {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 16px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(252, 227, 138, 0.2), rgba(124, 58, 237, 0.2));
+      border: 1px solid rgba(252, 227, 138, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 10px;
+      min-height: 18px;
+      text-align: center;
+    }
+
+    .shake {
+      animation: shakeAnim 0.38s ease;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    /* Gift Box Stage */
+    .gift-stage {
+      padding: 28px 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .gift-emoji {
+      font-size: 96px;
+      display: inline-block;
+      filter: drop-shadow(0 18px 28px rgba(252, 227, 138, 0.32));
+      animation: giftBounce 1.8s ease-in-out infinite;
+    }
+
+    @keyframes giftBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-12px) scale(1.06); }
+    }
+
+    /* Celebration Reveal Card */
+    .celebration-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .receiver-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 0%, #fce38a 55%, #e5b84b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+      margin: 4px 0 8px;
+    }
+
+    .dob-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-1);
+      background: rgba(252, 227, 138, 0.1);
+      border: 1px solid rgba(252, 227, 138, 0.25);
+    }
+
+    .photo-showcase {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin: 18px 0;
+      flex-wrap: wrap;
+    }
+
+    .photo-card {
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(252, 227, 138, 0.55);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .photo-showcase.two-photos .photo-card {
+      width: calc(50% - 6px);
+      max-width: 190px;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       display: block;
     }
-    .slide-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      font-size: 0.85rem;
-      color: #831843;
-    }
-    .banner-capture {
-      margin-top: 14px;
-      padding: 22px 18px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #be185d, #ec4899);
-      color: #fff;
+
+    .message-glass {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      margin: 16px 0;
       text-align: center;
-      box-shadow: 0 10px 25px rgba(190, 24, 93, 0.25);
+      position: relative;
     }
-    .banner-capture h2 { font-size: 1.4rem; margin-bottom: 8px; }
-    .banner-capture p { font-size: 0.94rem; line-height: 1.5; opacity: 0.97; }
-    .banner-dob { margin-top: 10px; font-size: 0.82rem; opacity: 0.88; }
-    .banner-from { margin-top: 8px; font-size: 0.9rem; font-weight: 700; }
-    .note { font-size: 0.76rem; color: #7e5c6b; margin-top: 4px; }
+
+    .message-text {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.94);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.65;
+    }
+
+    .from-sign {
+      margin-top: 14px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--gold-1);
+    }
+
+    .music-pill {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(18, 12, 34, 0.92);
+      border: 1px solid rgba(252, 227, 138, 0.45);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      z-index: 99;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in { animation: fadeUp 0.45s ease; }
+
+    .footer-credit {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- SENDER VIEW -->
-    <section id="senderView">
-      <h1>Birthday Surprise Maker</h1>
-      <p class="sub">डिटेल्स भरें — ऑटोमेटिक DOB पासवर्ड, लिंक और QR कोड तुरंत बनेगा।</p>
-
-      <div class="field">
-        <label for="senderName">जिसका बर्थडे है उसका नाम</label>
-        <input id="senderName" type="text" placeholder="जैसे: रिया" required />
-      </div>
-
-      <div class="field">
-        <label for="senderDob">बर्थडे डेट (यही पासवर्ड बनेगा)</label>
-        <input id="senderDob" type="date" required />
-      </div>
-
-      <div class="field">
-        <label for="senderMsg">Birthday Message</label>
-        <textarea id="senderMsg" placeholder="एक प्यारा सा बर्थडे मैसेज लिखें..." required></textarea>
-      </div>
-
-      <div class="field">
-        <label for="senderFrom">आपका नाम (From)</label>
-        <input id="senderFrom" type="text" placeholder="जैसे: आदित्य" required />
-      </div>
-
-      <div class="field">
-        <label for="senderPhotos">फोटो जोड़ें (वैकल्पिक, अधिकतम 2 छोटी फोटो)</label>
-        <input id="senderPhotos" type="file" accept="image/*" multiple />
-        <div class="note">फोटो ऑटोमेटिक छोटी करके लिंक में सेव होंगी ताकि लिंक आसानी से शेयर हो।</div>
-      </div>
-
-      <button id="createBtn" class="btn-primary" type="button" onclick="createSurprise()">
-        Submit &amp; Link + QR Code बनाएं
-      </button>
-
-      <div id="senderStatus" class="status hidden"></div>
-
-      <!-- लिंक ऊपर + QR कोड नीचे -->
-      <div id="resultCard" class="result-card hidden">
-        <div class="result-title">🎉 आपका सरप्राइज़ लिंक तैयार है!</div>
-
-        <div class="share-row">
-          <input id="generatedLink" type="text" readonly />
-          <button type="button" class="btn-primary" onclick="copyLink()">Copy</button>
-        </div>
-
-        <div class="qr-wrap">
-          <div style="font-size:0.84rem; font-weight:600; color:#831843; margin-bottom:4px;">
-            नीचे दिया QR Code स्कैन करें
-          </div>
-          <div id="qrcode"></div>
-          <button type="button" class="btn-secondary" style="margin-top:10px;" onclick="downloadQR()">
-            QR Code डाउनलोड करें
-          </button>
-        </div>
-
-        <button type="button" class="btn-dark" onclick="openPreview()">
-          अपना सरप्राइज़ अभी खोलकर देखें
-        </button>
-      </div>
-    </section>
-
-    <!-- RECEIVER VIEW -->
-    <section id="receiverView" class="hidden">
-      <h1>🎁 Birthday Surprise Locked</h1>
-      <p class="sub">खोलने के लिए अपना सही बर्थडे (DOB) पासवर्ड डालें।</p>
-
-      <div id="lockBox">
-        <div class="field">
-          <label for="unlockDob">अपना बर्थडे (DOB) चुनें</label>
-          <input id="unlockDob" type="date" onchange="autoCheckUnlock()" />
-        </div>
-        <button class="btn-primary" type="button" onclick="unlockSurprise()">Unlock Surprise</button>
-        <div id="lockStatus" class="status hidden"></div>
-      </div>
-
-      <div id="giftStage" class="hidden">
-        <div class="gift-box" onclick="openGiftBox()">
-          <div class="gift-emoji">🎁</div>
-          <div style="font-weight:700; color:#9d174d;">Gift Box खोलने के लिए टैप करें</div>
-        </div>
-      </div>
-
-      <div id="surpriseStage" class="hidden">
-        <div id="slideshowBox" class="slide-card hidden">
-          <img id="slideImg" src="" alt="Birthday memory" />
-          <div class="slide-meta">
-            <span id="slideCounter">1 / 1</span>
-            <button type="button" class="btn-secondary" style="width:auto; margin:0; padding:6px 12px;" onclick="nextSlide()">
-              अगली फोटो
-            </button>
-          </div>
-        </div>
-
-        <div id="bannerCapture" class="banner-capture">
-          <h2 id="displayName"></h2>
-          <p id="displayMsg"></p>
-          <div id="displayDob" class="banner-dob"></div>
-          <div id="displayFrom" class="banner-from"></div>
-        </div>
-
-        <button class="btn-dark" type="button" onclick="downloadBanner()">
-          Birthday Banner डाउनलोड करें
-        </button>
-
-        <button class="btn-secondary" type="button" onclick="goHome()">
-          + नया सरप्राइज़ बनाएं
-        </button>
-      </div>
-    </section>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
   </div>
 
-  <script>
-    let loadedData = null;
-    let slideIndex = 0;
-    let generatedUrl = '';
+  <canvas id="confettiCanvas"></canvas>
 
-    // UTF-8 safe Base64 encode/decode for URL hash
+  <main class="app-shell">
+
+    <!-- ===================== 1. CREATOR VIEW ===================== -->
+    <section id="creatorView" class="glass-card fade-in">
+      <div class="center">
+        <div class="brand-badge">✦ Luxury Edition ✦</div>
+        <h1 class="hero-title">Happy Birthday</h1>
+        <p class="hero-sub">Create a password-locked birthday surprise<br />प्रीमियम पासवर्ड-लॉक्ड बर्थडे सरप्राइज़ बनाएं</p>
+      </div>
+
+      <form id="createForm">
+        <div class="field">
+          <label for="inName">
+            <span>Birthday Person's Name</span>
+            <span class="hi">जिनका जन्मदिन है</span>
+          </label>
+          <input id="inName" class="glass-input" type="text" placeholder="e.g. Riya / Rahul" required maxlength="45" />
+        </div>
+
+        <div class="field">
+          <label for="inDob">
+            <span>Date of Birth (Password)</span>
+            <span class="hi">जन्मतिथि / पासवर्ड</span>
+          </label>
+          <input id="inDob" class="glass-input" type="date" required />
+        </div>
+
+        <div class="field">
+          <label for="inMsg">
+            <span>Birthday Message</span>
+            <span class="hi">प्यारा सा मैसेज लिखें</span>
+          </label>
+          <textarea id="inMsg" class="glass-input" placeholder="Wishing you a magical birthday filled with joy, love, and success..." required maxlength="360"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="inFrom">
+            <span>Your Name (From)</span>
+            <span class="hi">आपका नाम</span>
+          </label>
+          <input id="inFrom" class="glass-input" type="text" placeholder="e.g. Aditya" required maxlength="40" />
+        </div>
+
+        <div class="field">
+          <label>
+            <span>Add Photos (Optional, max 2)</span>
+            <span class="hi">फोटो चुनें</span>
+          </label>
+          <label class="upload-box" for="inPhotos">
+            <input id="inPhotos" type="file" accept="image/*" multiple />
+            <div class="upload-title">📷 Choose Photos / गैलरी से फोटो चुनें</div>
+            <div class="upload-sub">Auto-optimized for HD Birthday Card & Link</div>
+          </label>
+          <div id="previewGrid" class="preview-grid"></div>
+        </div>
+
+        <button type="submit" class="btn btn-gold">
+          ✨ Lock & Generate Surprise / सरप्राइज़ तैयार करें
+        </button>
+      </form>
+
+      <!-- Generated Output -->
+      <div id="resultPanel" class="result-panel hidden">
+        <div class="center">
+          <div class="brand-badge">🎉 Ready to Share</div>
+          <p style="font-size:13.5px; color:var(--text-soft);">आपका सरप्राइज़ लिंक और QR कोड तैयार है!</p>
+        </div>
+
+        <div class="link-box">
+          <input id="shareLinkInput" type="text" readonly />
+          <button id="copyBtn" type="button" class="btn btn-gold">Copy</button>
+        </div>
+
+        <div class="btn-row">
+          <button id="whatsappBtn" type="button" class="btn btn-whatsapp">WhatsApp</button>
+          <button id="previewBtn" type="button" class="btn btn-glass">👁 Preview</button>
+        </div>
+
+        <div class="qr-wrapper">
+          <div class="qr-frame">
+            <canvas id="qrCanvas" width="600" height="600"></canvas>
+          </div>
+          <div id="qrNote" class="qr-note">
+            Scan with any camera or QR scanner / किसी भी स्कैनर से तुरंत स्कैन करें
+          </div>
+        </div>
+
+        <button id="downloadQrBtn" type="button" class="btn btn-glass">
+          ⬇ Download QR Code / QR कोड डाउनलोड करें
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== 2. LOCK VIEW ===================== -->
+    <section id="lockView" class="glass-card fade-in hidden">
+      <div class="center">
+        <div class="lock-icon-wrap">🔐</div>
+        <div class="brand-badge">✦ Secret Birthday Vault ✦</div>
+        <h2 class="hero-title" style="font-size:28px;">Surprise Locked</h2>
+        <p class="hero-sub">Enter your Date of Birth to unlock<br />खोलने के लिए अपनी सही जन्मतिथि (DOB) चुनें</p>
+      </div>
+
+      <div class="field">
+        <label for="unlockDob">
+          <span>Your Date of Birth</span>
+          <span class="hi">अपना बर्थडे (DOB) चुनें</span>
+        </label>
+        <input id="unlockDob" class="glass-input" type="date" />
+      </div>
+
+      <button id="unlockBtn" type="button" class="btn btn-gold">
+        🔓 Unlock Surprise / अनलॉक करें
+      </button>
+
+      <div id="lockError" class="error-msg"></div>
+    </section>
+
+    <!-- ===================== 3. GIFT BOX VIEW ===================== -->
+    <section id="giftView" class="glass-card fade-in hidden">
+      <div id="giftBoxTrigger" class="gift-stage">
+        <div class="brand-badge">✨ Password Verified ✨</div>
+        <div style="margin: 18px 0;">
+          <span class="gift-emoji">🎁</span>
+        </div>
+        <h2 class="hero-title" style="font-size:28px;">Tap to Open Gift</h2>
+        <p class="hero-sub" style="margin-bottom:0;">अपना बर्थडे सरप्राइज़ खोलने के लिए गिफ्ट पर टैप करें</p>
+      </div>
+    </section>
+
+    <!-- ===================== 4. CELEBRATION VIEW ===================== -->
+    <section id="celebrationView" class="glass-card fade-in hidden">
+      <button id="musicToggle" type="button" class="music-pill">🔊 Music</button>
+
+      <div class="celebration-header">
+        <div class="brand-badge">👑 Happy Birthday 👑</div>
+        <h1 id="outName" class="receiver-name">Happy Birthday!</h1>
+        <div id="outDob" class="dob-pill"></div>
+      </div>
+
+      <div id="photoShowcase" class="photo-showcase hidden"></div>
+
+      <div class="message-glass">
+        <p id="outMsg" class="message-text"></p>
+        <div id="outFrom" class="from-sign"></div>
+      </div>
+
+      <button id="downloadBannerBtn" type="button" class="btn btn-gold" style="margin-bottom:10px;">
+        🖼 Download HD Birthday Card / कार्ड डाउनलोड करें
+      </button>
+
+      <button id="createNewBtn" type="button" class="btn btn-glass">
+        ✨ Create Your Own Surprise / नया सरप्राइज़ बनाएं
+      </button>
+    </section>
+
+    <div class="footer-credit">Crafted with Royal Glass UI ✨</div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* ============================================================
+       UTILITIES: UTF-8 Safe Base64URL Encoding (Hindi + Emoji Safe)
+       ============================================================ */
     function encodePayload(obj) {
       const json = JSON.stringify(obj);
       const bytes = new TextEncoder().encode(json);
       let binary = '';
-      for (let i = 0; i < bytes.length; i++) {
-        binary += String.fromCharCode(bytes[i]);
-      }
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
       return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
 
@@ -296,29 +817,47 @@
       while (b64.length % 4) b64 += '=';
       const binary = atob(b64);
       const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) {
-        bytes[i] = binary.charCodeAt(i);
-      }
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
       return JSON.parse(new TextDecoder().decode(bytes));
     }
 
-    function setStatus(id, msg, isError = false) {
-      const el = document.getElementById(id);
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      el.classList.toggle('error', isError);
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
-    // Compress image so link stays shareable
-    function compressImage(file, maxSize = 420, quality = 0.55) {
+    function formatDateNice(isoDate) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const m = months[parseInt(parts[1], 10) - 1] || parts[1];
+      return `${parseInt(parts[2], 10)} ${m} ${parts[0]}`;
+    }
+
+    function getBaseUrl() {
+      return window.location.origin + window.location.pathname;
+    }
+
+    /* ============================================================
+       STATE & PHOTO COMPRESSION
+       ============================================================ */
+    let uploadedPhotos = [];
+    let currentSurprise = null;
+    let lastGeneratedUrl = '';
+
+    const inPhotos = document.getElementById('inPhotos');
+    const previewGrid = document.getElementById('previewGrid');
+
+    function compressImage(file, maxSize = 420, quality = 0.66) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = () => reject(new Error('फ़ोटो पढ़ने में दिक्कत आई।'));
         reader.onload = (e) => {
           const img = new Image();
-          img.onerror = () => reject(new Error('फ़ोटो लोड नहीं हुई।'));
           img.onload = () => {
-            const canvas = document.createElement('canvas');
             let w = img.width;
             let h = img.height;
             if (w > h && w > maxSize) {
@@ -328,208 +867,520 @@
               w = Math.round((w * maxSize) / h);
               h = maxSize;
             }
+            const canvas = document.createElement('canvas');
             canvas.width = w;
             canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
+          img.onerror = reject;
           img.src = e.target.result;
         };
+        reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    async function createSurprise() {
-      const name = document.getElementById('senderName').value.trim();
-      const dob = document.getElementById('senderDob').value.trim();
-      const msg = document.getElementById('senderMsg').value.trim();
-      const from = document.getElementById('senderFrom').value.trim();
-      const files = Array.from(document.getElementById('senderPhotos').files || []).slice(0, 2);
-      const btn = document.getElementById('createBtn');
+    function renderPhotoPreviews() {
+      previewGrid.innerHTML = '';
+      uploadedPhotos.forEach((src, idx) => {
+        const div = document.createElement('div');
+        div.className = 'preview-item';
+        div.innerHTML = `<img src="${src}" alt="Preview" /><button type="button" class="remove-photo" data-idx="${idx}">×</button>`;
+        previewGrid.appendChild(div);
+      });
+      previewGrid.querySelectorAll('.remove-photo').forEach(btn => {
+        btn.addEventListener('click', () => {
+          uploadedPhotos.splice(Number(btn.dataset.idx), 1);
+          renderPhotoPreviews();
+        });
+      });
+    }
 
-      if (!name || !dob || !msg || !from) {
-        setStatus('senderStatus', 'कृपया नाम, बर्थडे डेट, मैसेज और अपना नाम जरूर भरें।', true);
-        return;
+    inPhotos.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 2 - uploadedPhotos.length);
+      if (!files.length) return;
+      for (const file of files) {
+        try {
+          const compressed = await compressImage(file);
+          uploadedPhotos.push(compressed);
+        } catch (err) {
+          showToast('फोटो लोड करने में समस्या आई');
+        }
       }
+      renderPhotoPreviews();
+      inPhotos.value = '';
+    });
 
-      btn.disabled = true;
-      try {
-        const photos = [];
-        for (const f of files) {
-          setStatus('senderStatus', 'फ़ोटो तैयार हो रही है...');
-          const compressed = await compressImage(f);
-          photos.push(compressed);
+    /* ============================================================
+       100% SCANNABLE QR CODE RENDERER (Guaranteed Quiet Zone)
+       ============================================================ */
+    function drawScannableQR(text) {
+      const canvas = document.getElementById('qrCanvas');
+      const ctx = canvas.getContext('2d');
+      const size = 600;
+      canvas.width = size;
+      canvas.height = size;
+
+      // Pure white background (Essential Quiet Zone)
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, size, size);
+
+      // Type 0 = auto-detect optimal version, 'M' = reliable error correction
+      const qr = qrcode(0, 'M');
+      qr.addData(text);
+      qr.make();
+
+      const count = qr.getModuleCount();
+      const quietModules = 4; // Standard 4-module white border on all 4 sides
+      const totalModules = count + quietModules * 2;
+      const cell = Math.floor(size / totalModules);
+      const offset = Math.floor((size - cell * count) / 2);
+
+      ctx.fillStyle = '#000000';
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+          }
         }
-
-        const payload = { n: name, d: dob, m: msg, f: from, p: photos };
-        const encoded = encodePayload(payload);
-        const baseUrl = window.location.href.split('#')[0];
-        generatedUrl = `${baseUrl}#${encoded}`;
-
-        // Save latest backup in localStorage
-        localStorage.setItem('lastBirthdaySurprise', JSON.stringify(payload));
-
-        document.getElementById('generatedLink').value = generatedUrl;
-        document.getElementById('resultCard').classList.remove('hidden');
-        setStatus('senderStatus', 'बन गया! ऊपर से लिंक कॉपी करें या नीचे से QR Code शेयर करें।');
-
-        // Generate QR Code
-        const qrContainer = document.getElementById('qrcode');
-        qrContainer.innerHTML = '';
-        if (generatedUrl.length > 2600) {
-          qrContainer.innerHTML = '<div style="font-size:0.8rem;color:#b91c1c;">फ़ोटो की वजह से लिंक बड़ा है — ऊपर से लिंक कॉपी करके शेयर करें (बिना फ़ोटो के छोटा QR बनेगा)।</div>';
-        } else {
-          new QRCode(qrContainer, {
-            text: generatedUrl,
-            width: 190,
-            height: 190,
-            colorDark: '#2d1b24',
-            colorLight: '#ffffff',
-            correctLevel: QRCode.CorrectLevel.L
-          });
-        }
-
-        document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
-      } catch (err) {
-        setStatus('senderStatus', 'एरर: ' + err.message, true);
-      } finally {
-        btn.disabled = false;
       }
     }
 
-    async function copyLink() {
-      const input = document.getElementById('generatedLink');
+    /* ============================================================
+       CREATOR FORM SUBMISSION
+       ============================================================ */
+    document.getElementById('createForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const n = document.getElementById('inName').value.trim();
+      const d = document.getElementById('inDob').value;
+      const m = document.getElementById('inMsg').value.trim();
+      const f = document.getElementById('inFrom').value.trim();
+
+      if (!n || !d || !m || !f) {
+        showToast('कृपया सभी ज़रूरी जानकारी भरें');
+        return;
+      }
+
+      const fullPayload = { n, d, m, f, p: uploadedPhotos };
+      const fullUrl = `${getBaseUrl()}#s=${encodePayload(fullPayload)}`;
+      lastGeneratedUrl = fullUrl;
+
+      // Smart QR URL: Keep QR compact (< 850 chars) so EVERY phone scanner reads it in 0.2s
+      let qrUrl = fullUrl;
+      const qrNote = document.getElementById('qrNote');
+      if (fullUrl.length > 850 && uploadedPhotos.length > 0) {
+        const litePayload = { n, d, m, f, p: [] };
+        qrUrl = `${getBaseUrl()}#s=${encodePayload(litePayload)}`;
+        qrNote.innerHTML = '✨ <strong>Photo is saved in the Share Link</strong> (Copy / WhatsApp से भेजें)।<br/>QR कोड इंस्टेंट-स्कैन के लिए ऑप्टिमाइज़्ड है।';
+      } else {
+        qrNote.innerHTML = 'Scan with any phone camera or QR scanner / किसी भी स्कैनर से तुरंत स्कैन करें';
+      }
+
+      document.getElementById('shareLinkInput').value = fullUrl;
+      drawScannableQR(qrUrl);
+
+      const panel = document.getElementById('resultPanel');
+      panel.classList.remove('hidden');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('🎉 सरप्राइज़ लिंक और QR तैयार है!');
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const val = document.getElementById('shareLinkInput').value;
       try {
-        await navigator.clipboard.writeText(input.value);
-        setStatus('senderStatus', 'लिंक कॉपी हो गया! अब कहीं भी पेस्ट करके भेजें।');
+        await navigator.clipboard.writeText(val);
+        showToast('✅ लिंक कॉपी हो गया!');
       } catch {
-        input.select();
+        const inp = document.getElementById('shareLinkInput');
+        inp.select();
         document.execCommand('copy');
-        setStatus('senderStatus', 'लिंक कॉपी हो गया!');
+        showToast('✅ लिंक कॉपी हो गया!');
       }
+    });
+
+    document.getElementById('whatsappBtn').addEventListener('click', () => {
+      const name = document.getElementById('inName').value.trim();
+      const text = `🎁 *${name}*, आपके लिए एक खास Birthday Surprise है! 🎂✨\nअपनी Birth Date डालकर इसे अनलॉक करें:\n\n${lastGeneratedUrl}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    });
+
+    document.getElementById('previewBtn').addEventListener('click', () => {
+      window.location.hash = lastGeneratedUrl.split('#')[1];
+      routeApp();
+    });
+
+    document.getElementById('downloadQrBtn').addEventListener('click', () => {
+      const qrCanvas = document.getElementById('qrCanvas');
+      const link = document.createElement('a');
+      const name = (document.getElementById('inName').value.trim() || 'Birthday').replace(/\s+/g, '-');
+      link.download = `Birthday-QR-${name}.png`;
+      link.href = qrCanvas.toDataURL('image/png');
+      link.click();
+      showToast('⬇ QR कोड डाउनलोड हो गया!');
+    });
+
+    /* ============================================================
+       RECEIVER FLOW: LOCK -> GIFT BOX -> GRAND REVEAL
+       ============================================================ */
+    function showView(id) {
+      ['creatorView', 'lockView', 'giftView', 'celebrationView'].forEach(v => {
+        document.getElementById(v).classList.toggle('hidden', v !== id);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function downloadQR() {
-      const canvas = document.querySelector('#qrcode canvas');
-      const img = document.querySelector('#qrcode img');
-      const a = document.createElement('a');
-      a.download = 'birthday-surprise-qr.png';
-      if (canvas) {
-        a.href = canvas.toDataURL('image/png');
-        a.click();
-      } else if (img && img.src) {
-        a.href = img.src;
-        a.click();
-      } else {
-        setStatus('senderStatus', 'इस लिंक में QR उपलब्ध नहीं है (बिना फ़ोटो के QR बनेगा)।', true);
+    function routeApp() {
+      const hash = window.location.hash;
+      if (hash && hash.startsWith('#s=')) {
+        try {
+          currentSurprise = decodePayload(hash.slice(3));
+          document.getElementById('unlockDob').value = '';
+          document.getElementById('lockError').textContent = '';
+          showView('lockView');
+          return;
+        } catch (err) {
+          showToast('लिंक अधूरा या गलत है');
+        }
       }
+      currentSurprise = null;
+      showView('creatorView');
     }
 
-    function openPreview() {
-      if (generatedUrl) {
-        window.location.href = generatedUrl;
-        initFromHash();
-      }
-    }
+    document.getElementById('unlockBtn').addEventListener('click', () => {
+      const entered = document.getElementById('unlockDob').value;
+      const errEl = document.getElementById('lockError');
+      const card = document.getElementById('lockView');
 
-    function initFromHash() {
-      const hash = window.location.hash.slice(1);
-      if (!hash) {
-        document.getElementById('senderView').classList.remove('hidden');
-        document.getElementById('receiverView').classList.add('hidden');
-        return;
-      }
-      try {
-        loadedData = decodePayload(hash);
-        document.getElementById('senderView').classList.add('hidden');
-        document.getElementById('receiverView').classList.remove('hidden');
-        document.getElementById('lockBox').classList.remove('hidden');
-        document.getElementById('giftStage').classList.add('hidden');
-        document.getElementById('surpriseStage').classList.add('hidden');
-      } catch {
-        document.getElementById('senderView').classList.remove('hidden');
-        document.getElementById('receiverView').classList.add('hidden');
-        setStatus('senderStatus', 'लिंक अधूरा या गलत है। कृपया नया सरप्राइज़ बनाएं।', true);
-      }
-    }
-
-    function autoCheckUnlock() {
-      const val = document.getElementById('unlockDob').value.trim();
-      if (loadedData && val && val === loadedData.d) {
-        unlockSurprise();
-      }
-    }
-
-    function unlockSurprise() {
-      const entered = document.getElementById('unlockDob').value.trim();
-      if (!loadedData) return;
       if (!entered) {
-        setStatus('lockStatus', 'कृपया पहले अपना बर्थडे डेट चुनें।', true);
+        errEl.textContent = 'कृपया अपनी जन्मतिथि चुनें / Please select your DOB';
         return;
       }
-      if (entered !== loadedData.d) {
-        setStatus('lockStatus', 'गलत बर्थडे डेट! सही जन्मतिथि डालकर फिर कोशिश करें।', true);
-        return;
-      }
-      document.getElementById('lockBox').classList.add('hidden');
-      document.getElementById('giftStage').classList.remove('hidden');
-    }
 
-    function openGiftBox() {
-      document.getElementById('giftStage').classList.add('hidden');
-      document.getElementById('surpriseStage').classList.remove('hidden');
-
-      if (typeof confetti === 'function') {
-        confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
-      }
-
-      document.getElementById('displayName').textContent = `Happy Birthday, ${loadedData.n}!`;
-      document.getElementById('displayMsg').textContent = loadedData.m;
-      document.getElementById('displayDob').textContent = `DOB: ${loadedData.d}`;
-      document.getElementById('displayFrom').textContent = `— ${loadedData.f}`;
-
-      const photos = Array.isArray(loadedData.p) ? loadedData.p : [];
-      if (photos.length > 0) {
-        slideIndex = 0;
-        document.getElementById('slideshowBox').classList.remove('hidden');
-        renderSlide(photos);
+      if (currentSurprise && entered === currentSurprise.d) {
+        errEl.textContent = '';
+        showView('giftView');
       } else {
-        document.getElementById('slideshowBox').classList.add('hidden');
+        errEl.textContent = '❌ गलत पासवर्ड! सही जन्मतिथि (DOB) डालें।';
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
       }
+    });
+
+    document.getElementById('giftBoxTrigger').addEventListener('click', () => {
+      openCelebration();
+    });
+
+    function openCelebration() {
+      if (!currentSurprise) return;
+      document.getElementById('outName').textContent = `Happy Birthday, ${currentSurprise.n}!`;
+      document.getElementById('outDob').textContent = `🎂 ${formatDateNice(currentSurprise.d)}`;
+      document.getElementById('outMsg').textContent = currentSurprise.m;
+      document.getElementById('outFrom').textContent = `— With love, ${currentSurprise.f}`;
+
+      const showcase = document.getElementById('photoShowcase');
+      showcase.innerHTML = '';
+      const photos = Array.isArray(currentSurprise.p) ? currentSurprise.p : [];
+      if (photos.length > 0) {
+        showcase.classList.remove('hidden');
+        showcase.classList.toggle('two-photos', photos.length > 1);
+        photos.forEach(src => {
+          const wrap = document.createElement('div');
+          wrap.className = 'photo-card';
+          wrap.innerHTML = `<img src="${src}" alt="Birthday Memory" />`;
+          showcase.appendChild(wrap);
+        });
+      } else {
+        showcase.classList.add('hidden');
+      }
+
+      showView('celebrationView');
+      launchConfetti();
+      playBirthdayMelody();
     }
 
-    function renderSlide(photos) {
-      document.getElementById('slideImg').src = photos[slideIndex];
-      document.getElementById('slideCounter').textContent = `${slideIndex + 1} / ${photos.length}`;
+    document.getElementById('createNewBtn').addEventListener('click', () => {
+      stopMelody();
+      history.replaceState(null, '', getBaseUrl());
+      showView('creatorView');
+    });
+
+    /* ============================================================
+       HD 1080x1350 LUXURY BIRTHDAY BANNER GENERATOR (WITH PHOTO!)
+       ============================================================ */
+    function loadImageAsync(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
     }
 
-    function nextSlide() {
-      const photos = loadedData?.p || [];
-      if (!photos.length) return;
-      slideIndex = (slideIndex + 1) % photos.length;
-      renderSlide(photos);
+    function drawCoverCircle(ctx, img, cx, cy, radius) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+
+      const scale = Math.max((radius * 2) / img.width, (radius * 2) / img.height);
+      const w = img.width * scale;
+      const h = img.height * scale;
+      ctx.drawImage(img, cx - w / 2, cy - h / 2, w, h);
+      ctx.restore();
+
+      // Gold glowing ring
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius + 5, 0, Math.PI * 2);
+      ctx.lineWidth = 8;
+      const grad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+      grad.addColorStop(0, '#fff4c2');
+      grad.addColorStop(0.5, '#e5b84b');
+      grad.addColorStop(1, '#b8841f');
+      ctx.strokeStyle = grad;
+      ctx.stroke();
+      ctx.restore();
     }
 
-    async function downloadBanner() {
-      const banner = document.getElementById('bannerCapture');
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 7) {
+      const paragraphs = text.split('\n');
+      const lines = [];
+      for (const para of paragraphs) {
+        const words = para.split(' ');
+        let line = '';
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + ' ' + words[i] : words[i];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = words[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+      }
+      const trimmed = lines.slice(0, maxLines);
+      let currY = y;
+      for (const l of trimmed) {
+        ctx.fillText(l, x, currY);
+        currY += lineHeight;
+      }
+      return currY;
+    }
+
+    document.getElementById('downloadBannerBtn').addEventListener('click', async () => {
+      if (!currentSurprise) return;
+      showToast('✨ HD कार्ड तैयार हो रहा है...');
+
+      const W = 1080, H = 1350;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // 1. Royal Obsidian-Purple Gradient Background
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.22, 80, W * 0.5, H * 0.5, H * 0.85);
+      bg.addColorStop(0, '#2c1259');
+      bg.addColorStop(0.55, '#120826');
+      bg.addColorStop(1, '#070311');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Golden Star Dust & Bokeh
+      for (let i = 0; i < 65; i++) {
+        const sx = Math.random() * W;
+        const sy = Math.random() * H;
+        const sr = Math.random() * 4 + 1.5;
+        ctx.fillStyle = `rgba(252, 227, 138, ${Math.random() * 0.45 + 0.12})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. Luxury Double Gold Border
+      const goldGrad = ctx.createLinearGradient(0, 0, W, H);
+      goldGrad.addColorStop(0, '#fff2b2');
+      goldGrad.addColorStop(0.5, '#e5b84b');
+      goldGrad.addColorStop(1, '#b57e1a');
+
+      ctx.strokeStyle = goldGrad;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+      ctx.strokeStyle = 'rgba(252, 227, 138, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(58, 58, W - 116, H - 116);
+
+      // 4. Header Typography
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fce38a';
+      ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('✦  ROYAL BIRTHDAY WISH  ✦', W / 2, 132);
+
+      ctx.fillStyle = goldGrad;
+      ctx.font = '700 84px "Playfair Display", Georgia, serif';
+      ctx.fillText('Happy Birthday', W / 2, 228);
+
+      // Receiver Name
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 62px "Playfair Display", "Noto Sans Devanagari", serif';
+      ctx.fillText(currentSurprise.n, W / 2, 310);
+
+      // 5. Photo Portrait (if uploaded) OR Golden Emblem
+      const photos = Array.isArray(currentSurprise.p) ? currentSurprise.p : [];
+      let contentStartY = 735;
+
+      if (photos.length > 0) {
+        const img1 = await loadImageAsync(photos[0]);
+        if (img1) {
+          drawCoverCircle(ctx, img1, W / 2, 525, 168);
+        }
+      } else {
+        // Luxury Emblem Circle
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(W / 2, 515, 128, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(252, 227, 138, 0.1)';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = goldGrad;
+        ctx.stroke();
+        ctx.font = '115px serif';
+        ctx.fillText('🎂', W / 2, 555);
+        ctx.restore();
+        contentStartY = 710;
+      }
+
+      // 6. Frosted Glass Message Card
+      const boxX = 100, boxY = contentStartY, boxW = W - 200, boxH = 385;
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.strokeStyle = 'rgba(252, 227, 138, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(boxX, boxY, boxW, boxH, 32);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '500 34px "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif';
+      wrapCanvasText(ctx, currentSurprise.m, W / 2, boxY + 86, boxW - 88, 52, 5);
+
+      // 7. Footer: Date & Sender Signature
+      ctx.fillStyle = '#fce38a';
+      ctx.font = 'italic 600 40px "Playfair Display", "Noto Sans Devanagari", serif';
+      ctx.fillText(`— With love, ${currentSurprise.f}`, W / 2, boxY + boxH + 78);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+      ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`🎂 ${formatDateNice(currentSurprise.d)}`, W / 2, boxY + boxH + 132);
+
+      // Download PNG
+      const link = document.createElement('a');
+      link.download = `Happy-Birthday-${currentSurprise.n.replace(/\s+/g, '-')}.png`;
+      link.href = canvas.toDataURL('image/png', 1.0);
+      link.click();
+      showToast('✅ HD बर्थडे कार्ड डाउनलोड हो गया!');
+    });
+
+    /* ============================================================
+       GOLDEN CONFETTI ENGINE (Zero Dependencies)
+       ============================================================ */
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#fce38a', '#e5b84b', '#ffffff', '#a855f7', '#f472b6'];
+      const particles = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.6,
+        w: Math.random() * 9 + 5,
+        h: Math.random() * 5 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3.4 + 2.2,
+        vx: (Math.random() - 0.5) * 2.5,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 8
+      }));
+
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 220) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      tick();
+    }
+
+    /* ============================================================
+       OFFLINE HAPPY BIRTHDAY MUSIC CHIME (Web Audio API)
+       ============================================================ */
+    let audioCtx = null;
+    let musicMuted = false;
+
+    function playBirthdayMelody() {
+      if (musicMuted) return;
       try {
-        const canvas = await html2canvas(banner, { scale: 2 });
-        const link = document.createElement('a');
-        link.download = `${(loadedData?.n || 'birthday')}-banner.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-      } catch (err) {
-        alert('Banner डाउनलोड में एरर: ' + err.message);
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        audioCtx = new AudioContext();
+        const notes = [
+          [261.63, 0.3], [261.63, 0.2], [293.66, 0.45], [261.63, 0.45], [349.23, 0.45], [329.63, 0.8],
+          [261.63, 0.3], [261.63, 0.2], [293.66, 0.45], [261.63, 0.45], [392.00, 0.45], [349.23, 0.8]
+        ];
+        let time = audioCtx.currentTime + 0.08;
+        notes.forEach(([freq, dur]) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, time);
+          gain.gain.setValueAtTime(0.001, time);
+          gain.gain.exponentialRampToValueAtTime(0.14, time + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(time);
+          osc.stop(time + dur + 0.02);
+          time += dur;
+        });
+      } catch (e) {}
+    }
+
+    function stopMelody() {
+      if (audioCtx) {
+        audioCtx.close().catch(() => {});
+        audioCtx = null;
       }
     }
 
-    function goHome() {
-      window.location.hash = '';
-      initFromHash();
-    }
+    document.getElementById('musicToggle').addEventListener('click', (e) => {
+      musicMuted = !musicMuted;
+      e.target.textContent = musicMuted ? '🔇 Muted' : '🔊 Music';
+      if (musicMuted) stopMelody();
+      else playBirthdayMelody();
+    });
 
-    window.addEventListener('hashchange', initFromHash);
-    initFromHash();
+    /* Init */
+    window.addEventListener('hashchange', routeApp);
+    routeApp();
   </script>
 </body>
 </html>
