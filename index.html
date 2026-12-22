@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Premium Birthday Wish Card Maker</title>
+  <title>Premium Birthday Banner Maker</title>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
@@ -71,6 +71,34 @@
       border-color: #ffd700;
     }
 
+    /* Photo Picker Box */
+    .photo-box {
+      border: 2px dashed rgba(255, 215, 0, 0.5);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: rgba(255, 215, 0, 0.05);
+      cursor: pointer;
+    }
+    .photo-box input[type="file"] {
+      display: none;
+    }
+    .photo-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #ffd700, #ffb300);
+      color: #1a0b36;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    #photoName {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #7bed9f;
+    }
+
     .btn {
       width: 100%;
       padding: 14px;
@@ -81,11 +109,9 @@
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 8px;
+      margin-top: 10px;
       box-shadow: 0 6px 20px rgba(255, 193, 7, 0.4);
-      transition: transform 0.15s ease;
     }
-    .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.7; cursor: not-allowed; }
 
     #status {
@@ -95,7 +121,7 @@
       min-height: 20px;
     }
 
-    /* Premium Birthday Card */
+    /* Premium Banner / Card */
     #cardSection {
       display: none;
       width: 100%;
@@ -103,16 +129,15 @@
       animation: popIn 0.5s ease;
     }
     @keyframes popIn {
-      0% { transform: scale(0.88); opacity: 0; }
+      0% { transform: scale(0.9); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
     .premium-card {
       background: linear-gradient(145deg, #241046, #0d051a);
       border: 2px solid #ffd700;
       border-radius: 26px;
-      padding: 32px 22px;
+      padding: 28px 20px;
       text-align: center;
-      position: relative;
       box-shadow: 0 0 35px rgba(255, 215, 0, 0.35), inset 0 0 25px rgba(255, 215, 0, 0.12);
     }
     .card-badge {
@@ -120,15 +145,31 @@
       background: rgba(255, 215, 0, 0.18);
       border: 1px solid #ffd700;
       color: #ffd700;
-      font-size: 12px;
+      font-size: 11px;
       padding: 4px 14px;
       border-radius: 50px;
-      margin-bottom: 12px;
-      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+    .banner-photo-wrap {
+      width: 145px;
+      height: 145px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #ffd700, #ff6b6b, #ffd700);
+      box-shadow: 0 0 22px rgba(255, 215, 0, 0.5);
+      display: none;
+    }
+    .banner-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #120924;
     }
     .card-title {
       font-family: 'Great Vibes', cursive;
-      font-size: 50px;
+      font-size: 48px;
       color: #ffd700;
       line-height: 1.1;
       text-shadow: 0 0 18px rgba(255, 215, 0, 0.6);
@@ -137,17 +178,15 @@
       font-size: 26px;
       font-weight: 700;
       color: #ffffff;
-      margin: 10px 0 4px;
-      letter-spacing: 0.5px;
+      margin: 8px 0 4px;
     }
     .card-dob {
       font-size: 13px;
       color: #ffd700;
-      margin-bottom: 18px;
-      opacity: 0.9;
+      margin-bottom: 14px;
     }
     .card-divider {
-      width: 60%;
+      width: 65%;
       height: 1px;
       background: linear-gradient(90deg, transparent, #ffd700, transparent);
       margin: 14px auto;
@@ -157,20 +196,20 @@
       line-height: 1.6;
       color: #f3ecff;
       font-style: italic;
-      margin: 16px 0;
+      margin: 14px 0;
     }
     .card-from {
       font-size: 14px;
       color: #ffd700;
       font-weight: 600;
-      margin-top: 18px;
+      margin-top: 14px;
     }
     .btn-secondary {
       background: rgba(255, 255, 255, 0.12);
       color: #fff;
       border: 1px solid rgba(255, 215, 0, 0.5);
       box-shadow: none;
-      margin-top: 14px;
+      margin-top: 12px;
     }
   </style>
 </head>
@@ -179,7 +218,7 @@
   <!-- Form Section -->
   <div class="container" id="formSection">
     <h1>Happy Birthday</h1>
-    <p class="subtitle">प्रीमियम बर्थडे कार्ड बनाएं और तुरंत पाएं ✨</p>
+    <p class="subtitle">प्रीमियम फोटो बैनर / कार्ड बनाएं और तुरंत पाएं ✨</p>
 
     <div class="input-group">
       <label>🎂 जिनका जन्मदिन है (नाम)</label>
@@ -192,6 +231,15 @@
     </div>
 
     <div class="input-group">
+      <label>🖼️ बर्थडे फोटो चुनें (वैकल्पिक)</label>
+      <label class="photo-box" for="photoInput">
+        <span class="photo-btn">गैलरी से फोटो चुनें</span>
+        <input type="file" id="photoInput" accept="image/*" />
+        <div id="photoName"></div>
+      </label>
+    </div>
+
+    <div class="input-group">
       <label>💌 प्यारा सा मैसेज लिखें</label>
       <textarea id="msgInput" rows="3" placeholder="भगवान करे आपका आने वाला साल खुशियों और कामयाबी से भरा हो। जन्मदिन की ढेरों शुभकामनाएं! 🎉"></textarea>
     </div>
@@ -201,15 +249,17 @@
       <input type="text" id="fromInput" placeholder="उदाहरण: आदित्य कुमार" />
     </div>
 
-    <button class="btn" id="saveBtn">✨ कार्ड बनाएं और सेव करें</button>
+    <button class="btn" id="saveBtn">✨ बैनर बनाएं और सेव करें</button>
     <div id="status"></div>
   </div>
 
-  <!-- Generated Premium Card Section -->
+  <!-- Generated Premium Banner Section -->
   <div id="cardSection">
     <div class="premium-card">
-      <div class="card-badge">👑 SPECIAL BIRTHDAY CARD</div>
-      <div style="font-size: 42px; margin-bottom: 6px;">🎉🎂🎉</div>
+      <div class="card-badge">👑 SPECIAL BIRTHDAY BANNER</div>
+      <div class="banner-photo-wrap" id="photoWrap">
+        <img id="displayPhoto" src="" alt="Birthday Photo" />
+      </div>
       <div class="card-title">Happy Birthday</div>
       <div class="card-name" id="displayName">नाम</div>
       <div class="card-dob" id="displayDob">📅 DOB</div>
@@ -220,10 +270,10 @@
     </div>
 
     <button class="btn" id="celebrateBtn">🎊 फिर से सेलिब्रेट करें</button>
-    <button class="btn btn-secondary" id="newCardBtn">➕ नया कार्ड बनाएं</button>
+    <button class="btn btn-secondary" id="newCardBtn">➕ नया बैनर बनाएं</button>
   </div>
 
-  <!-- Firebase SDK (Only Firestore, NO Storage) -->
+  <!-- Firebase SDK (केवल Firestore, Storage नहीं ताकि कोई एरर न आए) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -243,14 +293,35 @@
       console.error("Firebase init error:", e);
     }
 
+    const photoInput = document.getElementById("photoInput");
+    const photoName = document.getElementById("photoName");
     const saveBtn = document.getElementById("saveBtn");
     const status = document.getElementById("status");
     const formSection = document.getElementById("formSection");
     const cardSection = document.getElementById("cardSection");
+    const photoWrap = document.getElementById("photoWrap");
+    const displayPhoto = document.getElementById("displayPhoto");
+
+    let selectedPhotoDataUrl = "";
+
+    photoInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) {
+        selectedPhotoDataUrl = "";
+        photoName.textContent = "";
+        return;
+      }
+      photoName.textContent = "✅ चुनी गई फोटो: " + file.name;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        selectedPhotoDataUrl = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
 
     function fireConfetti() {
       confetti({
-        particleCount: 100,
+        particleCount: 110,
         spread: 75,
         origin: { y: 0.6 },
         colors: ['#ffd700', '#ff6b6b', '#a29bfe', '#ffffff']
@@ -269,10 +340,10 @@
       }
 
       saveBtn.disabled = true;
-      status.textContent = "⏳ कार्ड बन रहा है और डेटा सेव हो रहा है...";
+      status.textContent = "⏳ बैनर बन रहा है और डेटा सेव हो रहा है...";
 
       try {
-        // केवल नाम, जन्मतिथि, मैसेज और भेजने वाले का नाम Firestore में सेव होगा
+        // Firestore में केवल नाम, जन्मतिथि, मैसेज और From सेव होगा
         if (db) {
           await addDoc(collection(db, "birthdayCards"), {
             name: name,
@@ -283,7 +354,14 @@
           });
         }
 
-        // प्रीमियम कार्ड में डेटा दिखाएं
+        // फोटो को बिना सर्वर अपलोड के सीधे बैनर पर दिखाएं
+        if (selectedPhotoDataUrl) {
+          displayPhoto.src = selectedPhotoDataUrl;
+          photoWrap.style.display = "block";
+        } else {
+          photoWrap.style.display = "none";
+        }
+
         document.getElementById("displayName").textContent = name;
         document.getElementById("displayDob").textContent = "📅 जन्मतिथि: " + dob;
         document.getElementById("displayMsg").textContent = `"${msg}"`;
